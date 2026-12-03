@@ -48,13 +48,13 @@
 | --- | --- | --- |
 | 两端源提交 | main `89c95165c5263b27efd809b502f77ca8ad855bf2`；Stage03 `352d394301a0453179432bb95ae6f42aba492714` | 共同祖先4ae6acedb871c6ada656ad9662d543f0a54d8592 |
 | 候选树核对 | 16个补丁文件及完整候选树已确认与交接包一致：`13aba0e105fa597585e3f7865ecfe3bdf7cd4dec` | tree为消解后内容标识，不是提交SHA；核对后才进行本次文档及交付工具增补 |
-| 实际集成提交／远端 | 尚待实际操作后记录 | 不预填提交SHA或推送成功 |
+| 实际集成合并提交 | `22bb358fc829a4005356bd91d86c0e6336a09b76` | 双亲依次为上表 main 和 Stage03 源提交；验收候选由 `origin/codex/integration-stage03-20261203` 标识，最终分支 SHA 见 Git 交付回执 |
 | 本轮Node测试 | 共321项，317通过、4项既有跳过、0失败 | [集成验证汇总](evidence/INTEGRATION-20261203/summary.json)；交接包318／314／4为演练历史，不计本次执行 |
 | 本轮浏览器 | Playwright共35组通过（9＋7＋6＋6＋5＋2），另有公共按钮10个页面／视口组合通过 | [集成验证汇总](evidence/INTEGRATION-20261203/summary.json)汇总各独立证据；本地页面检查不代填五项人工结论 |
 | Web及三端H5 | 四端构建及三端类型检查全部通过，19232预览运行；旧V1.7及集成页均已发布 | [集成验证汇总](evidence/INTEGRATION-20261203/summary.json)；App本轮为H5，不等于微信交互 |
 | 物业与停车基础回归 | 物业100元现金支付、核销100元后奖励100分；临停12元沿原流程、无积分 | 本地Mock事实及页面结果见集成汇总；不扩大为真实支付 |
 | 独立五项清单 | 五行初始未执行；Chrome保存、刷新、下载和旧键隔离通过；两份source.md与维护源逐字节相同 | [集成清单](集成人工验收清单.md)、[集成指南](集成人工验证指南.md)、[独立页验证](evidence/INTEGRATION-PUBLIC-2026-12-03T09-13-53-516Z/results.json)；旧V1.7及A03通过保持 |
-| 人工样例与首次访问 | 四个独立会话已在专用Chrome配置准备；服务单S02-ORDER-000101待服务、余额1280、此单获取0；退款及负余额样例已核对 | `node scripts/prepare-stage03-integration-review.mjs --open`；实际回执`.runtime/stage03-integration/manual-samples.json`；普通浏览器首次直开不共享预置数据，改用工具打开的专用窗口，既有记录保留 |
+| 人工样例与首次访问 | 四个独立会话已在专用Chrome配置准备；服务单S02-ORDER-000101待服务、余额1280、此单获取0；退款及负余额样例已核对 | `node scripts/prepare-stage03-integration-review.mjs --open`；[样例准备回执](evidence/INTEGRATION-20261203/manual-samples.json)；普通浏览器首次直开不共享预置数据，改用工具打开的专用窗口，既有记录保留 |
 
 本次现行文档同步包含README、PROJECT_CONTEXT、阶段及范围摘要，Stage01物业积分条件契约、Stage02实际完成后发积分说明。原始报告、archive、Stage00～02旧验收和冻结证据不改写；`docs/handoff`旧4ae6aced交接范围不作为当前集成发布依据。
 
