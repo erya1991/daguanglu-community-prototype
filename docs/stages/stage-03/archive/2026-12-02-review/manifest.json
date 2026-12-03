@@ -1,0 +1,54 @@
+{
+  "archivedAt": "2026-12-02",
+  "purpose": "原始人工反馈与整改前V1.3/V1.4/V0.6文档原样留档；不改写历史结论",
+  "files": [
+    {
+      "file": "Stage03-人工验收结果.md",
+      "sha256": "ee75accd033f130771da0804b5c2889351ceac9696fd7bebc3f89b61a35bb3eb",
+      "bytes": 26196,
+      "source": "/Users/chen/Downloads/Stage03-人工验收结果.md"
+    },
+    {
+      "file": "REQUIREMENTS.md",
+      "sha256": "8907ef563d2e6ab741a626e881991774ebf66432329359b10add915abe0009ed",
+      "bytes": 117094,
+      "source": "docs/stages/stage-03/REQUIREMENTS.md"
+    },
+    {
+      "file": "PLAN.md",
+      "sha256": "63e71c0bbfce725131b191b50f360bc61109294e320c50fd78c28939f9ce8726",
+      "bytes": 36853,
+      "source": "docs/stages/stage-03/PLAN.md"
+    },
+    {
+      "file": "ACCEPTANCE.md",
+      "sha256": "491796baf2e99dba1f5a76276010a8e482e48f0824e7a9f48374af2671aa8022",
+      "bytes": 75713,
+      "source": "docs/stages/stage-03/ACCEPTANCE.md"
+    },
+    {
+      "file": "RESULT.md",
+      "sha256": "88ce3776d519b453488a99eb0e9699e660740ff06f3e1a9aa8e6d5325caa4f51",
+      "bytes": 23970,
+      "source": "docs/stages/stage-03/RESULT.md"
+    },
+    {
+      "file": "FIELD_COVERAGE.md",
+      "sha256": "fe20c584e8d26e51cb9c80fb7c5731c043c2144a394401659a9ecc8c45a254c1",
+      "bytes": 4463,
+      "source": "docs/stages/stage-03/FIELD_COVERAGE.md"
+    },
+    {
+      "file": "人工验收清单.md",
+      "sha256": "fb28acb750c1d58c8818293958be2498a6137a1e93bd44ca407e0edbf207ffbb",
+      "bytes": 22319,
+      "source": "docs/stages/stage-03/人工验收清单.md"
+    },
+    {
+      "file": "人工验证指南.md",
+      "sha256": "0f2418cad103ccf36334db695b31efd029e08fc8d9d82fe29259ee268ffd4c72",
+      "bytes": 7985,
+      "source": "docs/stages/stage-03/人工验证指南.md"
+    }
+  ]
+}

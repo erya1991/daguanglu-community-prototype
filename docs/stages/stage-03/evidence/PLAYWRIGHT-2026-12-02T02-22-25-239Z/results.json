@@ -1,0 +1,71 @@
+{
+  "run": "PLAYWRIGHT-2026-12-02T02-22-25-239Z",
+  "preview": {
+    "root": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03",
+    "pid": 1725,
+    "stage": "stage03",
+    "artifacts": {
+      "web": "2026-12-02T02:06:19.578Z",
+      "resident": "2026-12-02T02:06:23.728Z",
+      "merchant": "2026-12-02T02:06:31.700Z",
+      "staff": "2026-12-02T02:06:39.927Z"
+    }
+  },
+  "results": [
+    {
+      "id": "service-rating-completes-order-and-credits",
+      "scenarios": [
+        "AC03-B10"
+      ],
+      "status": "FAIL",
+      "error": "locator.waitFor: Timeout 9000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('实际获得 59 积分', { exact: true }) to be visible\u001b[22m\n\n    at /Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:108:57\n    at async step (/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:59:59)\n    at async file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:68:3"
+    },
+    {
+      "id": "mall-completion-and-refund-visible-in-ledger",
+      "scenarios": [
+        "AC03-B09",
+        "AC03-B12"
+      ],
+      "status": "FAIL",
+      "error": "TypeError: Cannot read properties of undefined (reading 'startsWith')\n    at file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:122:65\n    at Array.filter (<anonymous>)\n    at file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:122:38\n    at async step (file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:59:59)\n    at async file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:117:3"
+    },
+    {
+      "id": "failed-payment-can-retry-and-disabled-rule-keeps-cash",
+      "scenarios": [
+        "AC03-B16",
+        "AC03-B17",
+        "AC03-B21"
+      ],
+      "status": "PASS",
+      "detail": {
+        "firstAccount": 1280,
+        "secondAccount": 380,
+        "negativeOrHeldLedgerEntries": 0,
+        "retryVisible": true,
+        "cash": 10000
+      }
+    },
+    {
+      "id": "legacy-browser-storage-migrates-once",
+      "scenarios": [
+        "AC03-C02"
+      ],
+      "status": "FAIL",
+      "error": "page.evaluate: Error: Unexpected fixture session\n    at eval (eval at evaluate (:311:30), <anonymous>:5:59)\n    at async <anonymous>:337:30\n    at /Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:161:16\n    at async step (/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:59:59)\n    at async file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:155:3"
+    },
+    {
+      "id": "checklist-isolated-save-download-and-viewport",
+      "scenarios": [],
+      "status": "PASS",
+      "detail": {
+        "rows": 41,
+        "saveReload": true,
+        "download": true,
+        "previousKeyUntouched": true
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": ".runtime/stage03/PLAYWRIGHT-2026-12-02T02-22-25-239Z"
+}

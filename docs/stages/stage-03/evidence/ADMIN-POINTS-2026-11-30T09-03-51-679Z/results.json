@@ -1,0 +1,49 @@
+{
+  "run": "ADMIN-POINTS-2026-11-30T09-03-51-679Z",
+  "base": "http://127.0.0.1:19231",
+  "session": "stage03-ADMIN-POINTS-2026-11-30T09-03-51-679Z",
+  "results": [
+    {
+      "id": "source-registration-name-and-resident-linkage",
+      "status": "PASS",
+      "detail": {
+        "registered": "NEIGHBOR_TEST",
+        "connected": false,
+        "renamed": "SERVICE",
+        "residentReentry": true,
+        "refusal": "未接入来源暂不可配置生效积分规则"
+      }
+    },
+    {
+      "id": "source-first-rule-preview-award-and-history",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.s03-filters label').filter({ hasText: '所属社区' }).locator('.ivu-select-selection')\u001b[22m\n\n    at selectCommunity (/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-admin-points.mjs:49:104)\n    at /Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-admin-points.mjs:104:11\n    at async step (/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-admin-points.mjs:57:24)\n    at async file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-admin-points.mjs:99:3"
+    },
+    {
+      "id": "account-row-ledger-adjustment-and-refresh",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-admin-points.mjs:153:12\n    at async step (file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-admin-points.mjs:57:24)\n    at async file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-admin-points.mjs:148:3"
+    },
+    {
+      "id": "property-admin-menu-direct-route-and-command-denial",
+      "status": "PASS",
+      "detail": [
+        {
+          "name": "source.save",
+          "error": "仅平台管理员可维护积分规则或调整积分"
+        },
+        {
+          "name": "rule.toggle",
+          "error": "仅平台管理员可维护积分规则或调整积分"
+        },
+        {
+          "name": "adjust",
+          "error": "仅平台管理员可维护积分规则或调整积分"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": ".runtime/stage03/ADMIN-POINTS-2026-11-30T09-03-51-679Z"
+}

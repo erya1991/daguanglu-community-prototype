@@ -1,12 +1,14 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import AppButton from './AppButton.vue'
 
 const props = defineProps<{
-  file: { name?: string; size?: number; url?: string; path?: string }
+  file: { name?: string; size?: number; type?:string; url?: string; path?: string }
   removable?: boolean
 }>()
 const emit = defineEmits<{ remove: []; failure: [message: string] }>()
 
+const format = computed(() => props.file.name?.match(/\.([^.]+)$/)?.[1].toUpperCase() || props.file.type || '未知格式')
 function openFile() {
   // #ifdef H5
   if (props.file.url) {
@@ -31,8 +33,8 @@ function openFile() {
 <template>
   <view class="file-attachment-row">
     <text class="file-attachment-row__name">{{ file.name || '附件' }}</text>
-    <text v-if="file.size" class="file-attachment-row__size">{{ Math.ceil(file.size / 1024) }} KB</text>
-    <AppButton v-if="file.url || file.path" size="compact" variant="quiet" @click="openFile">打开</AppButton>
+    <text class="file-attachment-row__size">{{ format }} · {{ file.size==null?'大小未知':Math.ceil(file.size / 1024)+' KB' }}</text>
+    <AppButton v-if="file.url || file.path" size="compact" variant="secondary" @click="openFile">打开</AppButton>
     <AppButton v-if="removable" size="compact" variant="danger" @click="emit('remove')">删除</AppButton>
   </view>
 </template>

@@ -1,0 +1,236 @@
+{
+  "run": "BROWSER-2026-11-19T09-04-30-797Z",
+  "base": "http://127.0.0.1:19231",
+  "session": "stage03-BROWSER-2026-11-19T09-04-30-797Z",
+  "results": [
+    {
+      "id": "activity-create-publish-view-withdraw",
+      "acs": [
+        "AC03-A01",
+        "AC03-A02",
+        "AC03-A03",
+        "AC03-A04",
+        "AC03-A05"
+      ],
+      "status": "PASS",
+      "detail": "真实页面完成上传、编辑、发布、住户查看、下架旧链接失效及删除；已结束退出轮播"
+    },
+    {
+      "id": "rule-edit-version-and-role-permissions",
+      "acs": [
+        "AC03-B01",
+        "AC03-B02",
+        "AC03-B03",
+        "AC03-B06",
+        "AC03-C01"
+      ],
+      "status": "PASS",
+      "detail": "Web修改签到为7积分产生V2；物业无法访问规则或调用维护／调整动作"
+    },
+    {
+      "id": "resident-signin-ledger-reentry",
+      "acs": [
+        "AC03-B04",
+        "AC03-B05",
+        "AC03-B07",
+        "AC03-B08"
+      ],
+      "status": "PASS",
+      "detail": {
+        "before": 1280,
+        "after": 1287,
+        "signin": {
+          "id": "SIGN-resident-a:2026-11-19",
+          "date": "2026-11-19",
+          "at": "2026-11-19T09:05:06.862Z",
+          "reward": 7,
+          "offset": 0,
+          "added": 7,
+          "ledgerId": "PL-115",
+          "rule": {
+            "name": "每日签到积分",
+            "kind": "earn",
+            "source": "每日签到",
+            "community": "C-A",
+            "enabled": true,
+            "method": "fixed",
+            "fixed": 7,
+            "unit": 100,
+            "points": 1,
+            "minimumAmount": 0,
+            "cap": 0,
+            "id": "RULE-104",
+            "version": 2,
+            "everEnabled": true,
+            "updatedAt": "2026-11-19T09:05:01.343Z",
+            "operator": "平台管理员",
+            "effectiveAt": "2026-11-19T09:05:01.343Z",
+            "disabledAt": "",
+            "history": [
+              {
+                "name": "每日签到积分",
+                "kind": "earn",
+                "source": "每日签到",
+                "community": "C-A",
+                "enabled": true,
+                "method": "fixed",
+                "fixed": 5,
+                "unit": 100,
+                "points": 1,
+                "minimumAmount": 0,
+                "cap": 0,
+                "id": "RULE-104",
+                "version": 1,
+                "everEnabled": true,
+                "updatedAt": "2026-11-19T09:04:32.444Z",
+                "operator": "平台管理员",
+                "effectiveAt": "2026-11-19T09:04:32.444Z",
+                "disabledAt": "2026-11-19T09:05:01.343Z"
+              },
+              {
+                "name": "每日签到积分",
+                "kind": "earn",
+                "source": "每日签到",
+                "community": "C-A",
+                "enabled": true,
+                "method": "fixed",
+                "fixed": 7,
+                "unit": 100,
+                "points": 1,
+                "minimumAmount": 0,
+                "cap": 0,
+                "exchangeValue": 100,
+                "amountCap": 0,
+                "note": "本轮签到调整",
+                "id": "RULE-104",
+                "version": 2,
+                "everEnabled": true,
+                "updatedAt": "2026-11-19T09:05:01.343Z",
+                "operator": "平台管理员",
+                "effectiveAt": "2026-11-19T09:05:01.343Z",
+                "disabledAt": ""
+              }
+            ],
+            "exchangeValue": 100,
+            "amountCap": 0,
+            "note": "本轮签到调整"
+          }
+        }
+      }
+    },
+    {
+      "id": "property-payment-ui-exact-example",
+      "acs": [
+        "AC03-B11",
+        "AC03-B15",
+        "AC03-B20"
+      ],
+      "status": "PASS",
+      "detail": {
+        "available": 370,
+        "held": 0,
+        "used": 1000
+      }
+    },
+    {
+      "id": "unknown-query-and-cross-member-exclusion",
+      "acs": [
+        "AC03-B17",
+        "AC03-B18",
+        "AC03-B19",
+        "AC03-B21"
+      ],
+      "status": "PASS",
+      "detail": {
+        "race": [
+          {
+            "ok": true,
+            "id": "S1-PY-000008"
+          },
+          {
+            "ok": false,
+            "error": "原单已有付款处理中或已支付，请查询原记录"
+          }
+        ],
+        "recovered": {
+          "available": 370,
+          "held": 0
+        }
+      }
+    },
+    {
+      "id": "field-reachability-and-layout",
+      "acs": [
+        "AC03-C01",
+        "AC03-C02",
+        "AC03-C03"
+      ],
+      "status": "PASS",
+      "detail": [
+        {
+          "route": "community/activities",
+          "width": 1366,
+          "noOverflow": true
+        },
+        {
+          "route": "points/rules",
+          "width": 1366,
+          "noOverflow": true
+        },
+        {
+          "route": "points/accounts",
+          "width": 1366,
+          "noOverflow": true
+        },
+        {
+          "route": "community/activities",
+          "width": 1920,
+          "noOverflow": true
+        },
+        {
+          "route": "points/rules",
+          "width": 1920,
+          "noOverflow": true
+        },
+        {
+          "route": "points/accounts",
+          "width": 1920,
+          "noOverflow": true
+        },
+        {
+          "route": "pages/stage03/activities",
+          "width": 390,
+          "noOverflow": true
+        },
+        {
+          "route": "pages/stage03/points",
+          "width": 390,
+          "noOverflow": true
+        },
+        {
+          "route": "pages/stage03/ledger",
+          "width": 390,
+          "noOverflow": true
+        },
+        {
+          "route": "pages/stage03/activities",
+          "width": 414,
+          "noOverflow": true
+        },
+        {
+          "route": "pages/stage03/points",
+          "width": 414,
+          "noOverflow": true
+        },
+        {
+          "route": "pages/stage03/ledger",
+          "width": 414,
+          "noOverflow": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": ".runtime\\stage03\\BROWSER-2026-11-19T09-04-30-797Z"
+}

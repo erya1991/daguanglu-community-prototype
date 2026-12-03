@@ -1,0 +1,92 @@
+{
+  "run": "INTEGRATION-PUBLIC-2026-12-03T09-13-53-516Z",
+  "base": "http://127.0.0.1:19232",
+  "preview": {
+    "root": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03-integration",
+    "pid": 17415,
+    "stage": "stage03",
+    "artifacts": {
+      "web": "2026-12-03T09:05:54.963Z",
+      "resident": "2026-12-03T09:06:00.521Z",
+      "merchant": "2026-12-03T09:06:04.948Z",
+      "staff": "2026-12-03T09:06:09.613Z"
+    }
+  },
+  "results": [
+    {
+      "id": "web-direct-routes-and-highlighting",
+      "status": "PASS",
+      "details": {
+        "routes": [
+          "spaces",
+          "service/orders",
+          "service/funds",
+          "service/aftersales",
+          "community/activities",
+          "points/sources",
+          "points/rules",
+          "points/accounts"
+        ],
+        "propertyActivitiesAndAccounts": true,
+        "propertyConfigurationDenied": true
+      }
+    },
+    {
+      "id": "resident-and-merchant-portal-navigation",
+      "status": "PASS",
+      "details": {
+        "spaceRootName": "大光路社区",
+        "resident": [
+          "activities",
+          "aftersales",
+          "points"
+        ],
+        "merchantPending": true,
+        "merchantFunds": {
+          "start": "2026-12-01",
+          "end": "2026-12-03",
+          "serviceDate": "2026-12-03",
+          "groupBy": "order"
+        }
+      }
+    },
+    {
+      "id": "qualification-review-context",
+      "status": "PASS",
+      "details": {
+        "id": "Q-A",
+        "sections": [
+          "基本信息",
+          "申请材料",
+          "审核处理"
+        ]
+      }
+    },
+    {
+      "id": "shared-attachment-authority",
+      "status": "PASS",
+      "details": {
+        "sale": "S02-SALE-000114",
+        "authorized": {
+          "allowed": true,
+          "name": "集成权限依据.png",
+          "bytes": 68
+        },
+        "deniedAttempts": 20
+      }
+    },
+    {
+      "id": "independent-integration-checklist",
+      "status": "PASS",
+      "details": {
+        "items": 5,
+        "default": "未执行",
+        "originalKeyUnchanged": true,
+        "integrationKey": "stage03-integration-acceptance-20261203",
+        "download": "Stage03-集成人工验收结果.md"
+      }
+    }
+  ],
+  "errors": [],
+  "blocked": []
+}

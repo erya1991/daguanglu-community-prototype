@@ -1,0 +1,135 @@
+{
+  "run": "PLAYWRIGHT-2026-12-03T06-05-31-137Z",
+  "preview": {
+    "root": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03",
+    "pid": 1725,
+    "stage": "stage03",
+    "artifacts": {
+      "web": "2026-12-03T05:42:40.598Z",
+      "resident": "2026-12-03T05:42:43.955Z",
+      "merchant": "2026-12-03T03:18:08.339Z",
+      "staff": "2026-12-03T03:18:12.803Z"
+    }
+  },
+  "results": [
+    {
+      "id": "service-rating-completes-order-and-credits",
+      "scenarios": [
+        "AC03-B10"
+      ],
+      "status": "PASS",
+      "detail": {
+        "order": "S02-ORDER-000101",
+        "before": 1280,
+        "after": 1339,
+        "award": 59,
+        "setup": "使用真实本地 Adapter 创建、付款、商户接单与提交结果；通过 H5 评价按钮完成订单"
+      }
+    },
+    {
+      "id": "mall-completion-and-refund-visible-in-ledger",
+      "scenarios": [
+        "AC03-B09",
+        "AC03-B12"
+      ],
+      "status": "PASS",
+      "detail": {
+        "completedChild": "S03-MALL-1",
+        "unfinishedChild": "S03-MALL-2",
+        "award": 100,
+        "refunded": 40,
+        "fixtureReloadDoesNotDuplicate": true
+      }
+    },
+    {
+      "id": "failed-payment-can-retry-and-disabled-rule-keeps-cash",
+      "scenarios": [
+        "AC03-B16",
+        "AC03-B17",
+        "AC03-B21"
+      ],
+      "status": "PASS",
+      "detail": {
+        "firstAccount": 1280,
+        "secondAccount": 380,
+        "negativeOrHeldLedgerEntries": 0,
+        "retryVisible": true,
+        "cash": 10000
+      }
+    },
+    {
+      "id": "paid-balance-conflict-requires-original-payment-review",
+      "scenarios": [
+        "AC03-B19"
+      ],
+      "status": "PASS",
+      "detail": {
+        "cashPayment": "S1-PY-000008",
+        "balanceAtException": 980,
+        "finalBalance": 90,
+        "duplicateCashPayments": 0
+      }
+    },
+    {
+      "id": "legacy-browser-storage-migrates-once",
+      "scenarios": [
+        "AC03-C02"
+      ],
+      "status": "PASS",
+      "detail": {
+        "afterOpen": 1200,
+        "refundDebtDeductedOnce": 80,
+        "afterRecovery": 290,
+        "originalPayment": "S1-PY-000008"
+      }
+    },
+    {
+      "id": "merchant-and-staff-h5-navigation-smoke",
+      "scenarios": [
+        "AC03-C03"
+      ],
+      "status": "PASS",
+      "detail": [
+        {
+          "app": "merchant",
+          "width": 390,
+          "height": 844,
+          "workbenchProfileRoundTrip": true
+        },
+        {
+          "app": "staff",
+          "width": 390,
+          "height": 844,
+          "workbenchProfileRoundTrip": true
+        },
+        {
+          "app": "merchant",
+          "width": 414,
+          "height": 896,
+          "workbenchProfileRoundTrip": true
+        },
+        {
+          "app": "staff",
+          "width": 414,
+          "height": 896,
+          "workbenchProfileRoundTrip": true
+        }
+      ]
+    },
+    {
+      "id": "checklist-isolated-save-download-and-viewport",
+      "scenarios": [],
+      "status": "PASS",
+      "detail": {
+        "rows": 5,
+        "recordedA03Pass": true,
+        "saveReload": true,
+        "download": true,
+        "previousKeyUntouched": true
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": ".runtime/stage03/PLAYWRIGHT-2026-12-03T06-05-31-137Z"
+}

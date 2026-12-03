@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppButton from "../ui/components/AppButton.vue";
 import FilterBar from "../ui/components/FilterBar.vue";
 import FormField from "../ui/components/FormField.vue";
 import { ref, computed, onUnmounted, watch, nextTick } from "vue";
@@ -7,6 +8,8 @@ import { service, APP } from "@/services/foundation";
 import AppPage from "../ui/components/AppPage.vue";
 import AppNavbar from "../ui/components/AppNavbar.vue";
 import Details from "./Details.vue";
+import RewardSummary from "../stage03/RewardSummary.vue";
+import { calculate } from "@core/stage03/points.js";
 import { format } from "@core/stage01/ui.js";
 const props = withDefaults(
   defineProps<{
@@ -96,7 +99,51 @@ const amount = computed(() =>
     ? row.value?.MO09
     : row.value?.TB08
 );
+const pointQuote = ref<any>(null), usePoints = ref(false), chosenPoints = ref('');
+const pointsFocus = ref(false), pointsError = ref(''), showBill = ref(false), confirming = ref(false);
+const selectionIssue = computed(() => {
+  if (!usePoints.value) return '';
+  const n = Number(chosenPoints.value), q = pointQuote.value;
+  if (!chosenPoints.value.trim() || !Number.isSafeInteger(n)) return '请输入整数积分';
+  if (!q?.enabled) return '积分抵扣规则未启用';
+  if (n < q.minimum) return '本单最低使用 ' + q.minimum + ' 积分';
+  if (n > q.maximum) return '本单最多使用 ' + q.maximum + ' 积分';
+  if (n % q.step) return '请按 ' + q.step + ' 积分的整数倍填写';
+  return '';
+});
+const discount = computed(() => !usePoints.value ? 0 : selectionIssue.value ? null :
+  Number(chosenPoints.value) * pointQuote.value.rule.exchangeValue / pointQuote.value.rule.exchangePoints);
+const previewCash = computed(() => discount.value === null ? null : Number(amount.value) - discount.value);
+const expectedReward = computed(() => pointQuote.value?.earnRule && previewCash.value !== null
+  ? calculate(pointQuote.value.earnRule, previewCash.value) : null);
+async function refreshQuote(g = generation) {
+  const next = table.value === 'bills' && canPay.value ? await service.stage03.quote({id:props.id}) : null;
+  if (g !== generation) return;
+  pointQuote.value = next;
+  if (!next?.maximum) {
+    usePoints.value = false;
+    chosenPoints.value = '';
+    pointsError.value = '';
+  }
+}
+function togglePoints(e:any) {
+  usePoints.value = e.detail.value;
+  chosenPoints.value = usePoints.value ? String(pointQuote.value.maximum) : '';
+  pointsError.value = '';
+}
+function pointsChanged(e:any) { chosenPoints.value = String(e.detail.value); pointsError.value = ''; }
+function showPointError(message:string) {
+  pointsError.value = message;
+  pointsFocus.value = false;
+  uni.showModal({ title:'请核对积分选择', content:message, showCancel:false, success:async () => {
+    if (!usePoints.value) return;
+    await nextTick();
+    uni.pageScrollTo({selector:'#payment-points', duration:0});
+    pointsFocus.value = true;
+  }});
+}
 const money = (v: any) => "¥" + (Number(v || 0) / 100).toFixed(2);
+function openPoints(){uni.navigateTo({url:'/pages/stage03/ledger'})}
 function go(path: string, params: Record<string, any> = {}) {
   uni.navigateTo({
     url:
@@ -128,7 +175,9 @@ async function load() {
           : payments.filter((p) => p.PY03 === props.id).slice(-1)[0] || null;
       }
     }
+    await refreshQuote(g);
   } catch (e: any) {
+    if (g !== generation) return;
     error.value = e.message;
     row.value = null;
     rows.value = [];
@@ -137,16 +186,33 @@ async function load() {
   }
 }
 async function pay() {
-  if (saving.value || !canPay.value) return;
+  if (saving.value || confirming.value || !canPay.value) return;
+  if (selectionIssue.value) { showPointError(selectionIssue.value); return; }
+  confirming.value = true;
+  const points = usePoints.value ? Number(chosenPoints.value) : 0;
+  let confirmedCash = Number(amount.value);
+  try {
+    if (table.value === 'bills') {
+      const quote = await service.stage03.quote({id:props.id, points});
+      pointQuote.value = quote;
+      confirmedCash = quote.cash;
+    }
+  } catch (e:any) {
+    confirming.value = false;
+    await load();
+    showPointError(e.message);
+    return;
+  }
   uni.showModal({
     title: "确认缴费",
     content:
       "收款方：" +
       options.value.config.company +
       "；应付 " +
-      money(amount.value) +
-      "元。",
+      money(confirmedCash) + "。",
+    fail: () => { confirming.value = false; },
     success: async (r) => {
+      confirming.value = false;
       if (!r.confirm || saving.value) return;
       saving.value = true;
       error.value = "";
@@ -156,6 +222,8 @@ async function pay() {
           kind: props.kind,
           revision: row.value._rev,
           quoteVersion: row.value.TB11,
+          points,
+          confirmedCash,
           operation:
             "pay-" +
             row.value._id +
@@ -230,7 +298,7 @@ function feeFilter(key:string,v:string){if(key==='community'){community.value=v;
 <template>
   <AppPage secondary
     ><template #navbar><AppNavbar :title="title" show-back /></template
-    ><view class="s1-mobile"
+    ><view class="s1-mobile fee-page"
       ><text v-if="error" class="error">{{ error }}</text
       ><text v-if="busy" class="muted">正在读取…</text
       ><template v-if="isList"
@@ -281,39 +349,47 @@ function feeFilter(key:string,v:string){if(key==='community'){community.value=v;
           ><text v-if="row._amount !== undefined && !paying" class="amount">{{
             money(row._amount)
           }}</text></view
-        ><template v-if="paying"
-          ><view class="card"
-            ><text class="card-title">收款方</text
-            ><text>{{ options.config?.company }}</text
-            ><text v-if="!paymentRow" class="amount">{{
-              money(amount)
-            }}</text></view
-          ><view v-if="paymentRow" class="card"
-            ><text class="card-title" data-field="PY12">{{
-              paymentRow.PY12
-            }}</text
-            ><text class="state" data-field="PY17">{{
-              paymentRow.PY17 === "成功" ? "业务已确认" : paymentRow.PY17
-            }}</text
-            ><text class="amount">{{
-              money(
-                paymentRow.PY12 === "成功" ? paymentRow.PY07 : paymentRow.PY06
-              )
-            }}</text
-            ><text class="muted" data-field="PY16">{{ paymentRow.PY16 }}</text
-            ><button
-              v-if="['处理中', '结果待确认', '成功'].includes(paymentRow.PY12)"
-              :disabled="saving"
-              @click="queryOriginal"
-            >
-              查询原支付</button
-            ><button @click="go('payments/detail', { id: paymentRow._id })">
-              查看付款记录</button
-            ><text v-if="paymentRow.PY19" data-field="PY19"
-              >普通凭证：{{ paymentRow.PY19 }}</text
-            ></view
-          ></template
-        ><Details :row="row" :table="table" /><button
+        ><template v-if="paying">
+          <view v-if="canPay" class="card settlement">
+            <text class="card-title">本次缴费</text>
+            <view class="fee-line"><text>收款方</text><text>{{ options.config?.company }}</text></view>
+            <view class="fee-line"><text>{{ table==='bills'?'本次可结清金额':'应缴金额' }}</text><text>{{ money(amount) }}</text></view>
+            <template v-if="pointQuote?.enabled">
+              <view class="fee-line"><text>使用积分</text><switch color="#1b4d53" :checked="usePoints" :disabled="!pointQuote.maximum" @change="togglePoints"/></view>
+              <text class="muted">可用 {{ pointQuote.available }} 积分 · 本单最多 {{ pointQuote.maximum }} 积分</text>
+              <text v-if="!pointQuote.maximum" class="muted">{{ pointQuote.unavailableReason }}。可继续使用微信缴费。</text>
+              <view v-if="usePoints" id="payment-points">
+                <FormField label="使用积分" required :error="pointsError"><input type="number" :value="chosenPoints" :focus="pointsFocus" :cursor-spacing="76" @blur="pointsFocus=false" @input="pointsChanged"/></FormField>
+                <text class="muted">{{ pointQuote.rule.exchangePoints }} 积分抵 {{ money(pointQuote.rule.exchangeValue) }}，最低 {{ pointQuote.minimum }} 积分</text>
+              </view>
+              <view class="fee-line"><text>积分抵扣</text><text>{{ discount===null?'待核对':money(discount) }}</text></view>
+            </template>
+            <text class="fee-total">微信应付 {{ previewCash===null?'待核对':money(previewCash) }}</text>
+            <text v-if="expectedReward !== null" class="muted">预计获得 {{ expectedReward }} 积分，支付并核销成功后发放。</text>
+            <view class="fee-actions"><AppButton size="compact" :loading="saving" :disabled="confirming" @click="pay">{{ saving?'正在提交…':'确认缴费' }}</AppButton></view>
+          </view>
+          <view v-if="paymentRow" class="card settlement">
+            <view class="fee-line"><text class="card-title" data-field="PY12">{{ paymentRow.PY12 }}</text><text class="state" data-field="PY17">核销 {{ paymentRow.PY17 }}</text></view>
+            <view class="fee-line"><text>收款方</text><text>{{ options.config?.company }}</text></view>
+            <template v-if="paymentRow.points">
+              <view class="fee-line"><text>{{ paymentRow.PY17==='成功'?'账单结清金额':'本次可结清金额' }}</text><text>{{ money(paymentRow.PY04) }}</text></view>
+              <view class="fee-line"><text>积分抵扣</text><text>{{ money(paymentRow.PY05) }}</text></view>
+            </template>
+            <view class="fee-line"><text>{{ paymentRow.PY12==='成功'?'微信实付':'微信应付' }}</text><text>{{ money(paymentRow.PY12==='成功'?paymentRow.PY07:paymentRow.PY06) }}</text></view>
+            <template v-if="paymentRow.points"><text class="point-state">积分处理：{{ paymentRow.points.state }}</text>
+              <text class="muted">{{ paymentRow.points.state==='已返还'?'退回已用':paymentRow.points.state==='已使用'?'本次使用':'本次选择' }} {{ paymentRow.points.points }} 积分</text>
+              <RewardSummary v-if="paymentRow.points.rewardSummary" :summary="paymentRow.points.rewardSummary" pending-hint="支付并核销成功后发放。"/>
+              <text v-if="paymentRow.points.reversal" class="muted">本次缴费已撤销，可在积分明细查看退回和扣回记录。</text></template>
+            <text class="muted" data-field="PY16">{{ paymentRow.PY16 }}</text><text v-if="paymentRow.PY19" class="muted" data-field="PY19">普通凭证 {{ paymentRow.PY19 }}</text>
+            <view class="fee-actions">
+              <AppButton v-if="paymentRow.points" size="compact" variant="secondary" @click="openPoints">查看积分明细</AppButton>
+              <AppButton size="compact" variant="secondary" @click="go('payments/detail',{id:paymentRow._id})">查看付款记录</AppButton>
+              <AppButton v-if="['处理中','结果待确认','成功'].includes(paymentRow.PY12)" size="compact" variant="secondary" :loading="saving" @click="queryOriginal">查询原支付</AppButton>
+            </view>
+          </view>
+          <button class="bill-disclosure" @click="showBill=!showBill">账单详情 {{ showBill?'收起':'展开' }}</button>
+        </template>
+        <Details v-if="!paying||showBill" :row="row" :table="table" /><button
           v-if="!charging && !paying && table === 'bills' && row.BL16 > 0"
           class="primary"
           :disabled="row._paymentPending && !row.relatedPayments?.length"
@@ -327,7 +403,7 @@ function feeFilter(key:string,v:string){if(key==='community'){community.value=v;
               : "去缴费"
           }}</button
         ><button
-          v-if="!charging && row.relatedPayments?.length"
+          v-if="!charging && !paying && row.relatedPayments?.length"
           @click="
             go('payments/detail', {
               id: row.relatedPayments[row.relatedPayments.length - 1]._id,
@@ -335,16 +411,22 @@ function feeFilter(key:string,v:string){if(key==='community'){community.value=v;
           "
         >
           查看本人付款记录</button
-        ><button
-          v-if="paying && canPay"
-          class="primary"
-          :disabled="saving"
-          @click="pay"
-        >
-          {{ saving ? "正在提交…" : "确认缴费" }}
-        </button></template
+        ></template
       ><button v-if="error" @click="load">重新读取</button></view
     ></AppPage
   >
 </template>
 <style lang="scss" src="./stage01.scss"></style>
+
+<style scoped lang="scss">
+.fee-page { padding: 12px; }
+.fee-page .card { margin: 12px 0; padding: 12px; }
+.fee-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 14px; }
+.fee-line text:first-child { flex: none; }
+.fee-line text:last-child { overflow-wrap: anywhere; text-align: right; }
+.fee-total,.point-state { display: block; margin-top: 8px; border-top: 1px solid $color-border; padding-top: 8px; font-weight: 600; }
+.fee-total { color: $color-primary; font-size: 20px; text-align: right; }
+.fee-actions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 4px; }
+.fee-actions :deep(.app-button) { margin: 0; }
+.fee-page .bill-disclosure { width: 100%; text-align: left; }
+</style>

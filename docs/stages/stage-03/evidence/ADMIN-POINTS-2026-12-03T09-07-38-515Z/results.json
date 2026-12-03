@@ -1,0 +1,85 @@
+{
+  "run": "ADMIN-POINTS-2026-12-03T09-07-38-515Z",
+  "base": "http://127.0.0.1:19232",
+  "session": "stage03-ADMIN-POINTS-2026-12-03T09-07-38-515Z",
+  "results": [
+    {
+      "id": "source-registration-name-and-resident-linkage",
+      "status": "PASS",
+      "detail": {
+        "registered": "SOURCE-112",
+        "connected": false,
+        "renamed": "SERVICE",
+        "residentReentry": true,
+        "refusal": "API接口地址未匹配本地查询能力，请更新配置"
+      }
+    },
+    {
+      "id": "source-first-rule-preview-award-and-history",
+      "status": "PASS",
+      "detail": {
+        "globalRuleAppliedTo": "C-B",
+        "preview": 7,
+        "actualAward": 7,
+        "historicalCap": 7,
+        "currentCap": 6
+      }
+    },
+    {
+      "id": "deduction-preview-readonly-and-configured-businesses",
+      "status": "PASS",
+      "detail": {
+        "maximum": 1000,
+        "discount": 1000,
+        "cash": 7000,
+        "previewDidNotWrite": true,
+        "noDefaultParking": true
+      }
+    },
+    {
+      "id": "deduction-business-registration-and-rule-selection",
+      "status": "PASS",
+      "detail": {
+        "registered": "USE-112",
+        "rule": "RULE-113",
+        "independentApiRequired": true,
+        "unmatchedApiCannotEnable": true,
+        "unregisteredRefusal": "请先在积分业务配置中登记抵扣业务"
+      }
+    },
+    {
+      "id": "account-row-ledger-adjustment-and-refresh",
+      "status": "PASS",
+      "detail": {
+        "before": 1280,
+        "after": 1283,
+        "refreshLedger": "PL-113"
+      }
+    },
+    {
+      "id": "property-admin-menu-direct-route-and-command-denial",
+      "status": "PASS",
+      "detail": [
+        {
+          "name": "source.save",
+          "error": "仅平台管理员可维护积分规则或调整积分"
+        },
+        {
+          "name": "deduction.save",
+          "error": "仅平台管理员可维护积分规则或调整积分"
+        },
+        {
+          "name": "rule.toggle",
+          "error": "仅平台管理员可维护积分规则或调整积分"
+        },
+        {
+          "name": "adjust",
+          "error": "仅平台管理员可维护积分规则或调整积分"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": ".runtime/stage03/ADMIN-POINTS-2026-12-03T09-07-38-515Z"
+}

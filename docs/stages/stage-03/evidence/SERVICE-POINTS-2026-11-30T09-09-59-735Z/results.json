@@ -1,0 +1,366 @@
+{
+  "at": "2026-11-30T09:09:59.735Z",
+  "run": "SERVICE-POINTS-2026-11-30T09-09-59-735Z",
+  "status": "PASS",
+  "base": "http://127.0.0.1:19231",
+  "session": "stage03-service-points-1796029799735",
+  "scope": "独立 Chrome H5 会话，实际住户服务订单详情的 SourceSummary 展示专项",
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.89",
+    "headless": true
+  },
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "preparation": {
+    "kind": "existing-service-command-fixture",
+    "initialOrderCount": 0,
+    "identity": "resident-a",
+    "orderId": "S02-ORDER-000101",
+    "amount": "59.00",
+    "orderStatus": "待接单",
+    "initialAvailable": 1280,
+    "paymentFacts": [
+      {
+        "id": "S02-PAY-000103",
+        "status": "成功",
+        "amount": 5900,
+        "successAt": "2026-11-30T17:10:00+08:00"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "支付成功；尚无居民确认来源事件",
+      "url": "http://127.0.0.1:19231/resident/?session=stage03-service-points-1796029799735#/pages/service/order?id=S02-ORDER-000101",
+      "visible": true,
+      "text": "本单积分\n便民服务积分 · V1\n每消费1.00元奖励1积分（最终向下取整）\n预计获得 59 积分\n待满足居民确认服务完成条件后发放。\n查看积分明细",
+      "facts": {
+        "source": {
+          "source": "便民服务",
+          "business": "S02-ORDER-000101",
+          "member": "resident-a",
+          "community": "C-A",
+          "amount": 5900,
+          "paidAt": "2026-11-30T17:10:00+08:00",
+          "sourceCode": "SERVICE",
+          "key": "便民服务:S02-ORDER-000101",
+          "rule": {
+            "name": "便民服务积分",
+            "kind": "earn",
+            "source": "便民服务",
+            "community": "C-A",
+            "enabled": true,
+            "method": "ratio",
+            "fixed": 5,
+            "unit": 100,
+            "points": 1,
+            "sourceCode": "SERVICE",
+            "minimumAmount": 0,
+            "cap": 0,
+            "id": "RULE-102",
+            "version": 1,
+            "everEnabled": true,
+            "updatedAt": "2026-11-30T09:10:00.179Z",
+            "operator": "平台管理员",
+            "effectiveAt": "2026-11-30T09:10:00.179Z",
+            "disabledAt": "",
+            "history": [
+              {
+                "name": "便民服务积分",
+                "kind": "earn",
+                "source": "便民服务",
+                "community": "C-A",
+                "enabled": true,
+                "method": "ratio",
+                "fixed": 5,
+                "unit": 100,
+                "points": 1,
+                "sourceCode": "SERVICE",
+                "minimumAmount": 0,
+                "cap": 0,
+                "id": "RULE-102",
+                "version": 1,
+                "everEnabled": true,
+                "updatedAt": "2026-11-30T09:10:00.179Z",
+                "operator": "平台管理员",
+                "effectiveAt": "2026-11-30T09:10:00.179Z",
+                "disabledAt": ""
+              }
+            ]
+          },
+          "lockedAt": "2026-11-30T17:10:00+08:00",
+          "completed": false,
+          "refunded": 0,
+          "refunds": [],
+          "reward": null,
+          "sourceName": "便民服务",
+          "rewardSummary": {
+            "state": "pending",
+            "expected": 59,
+            "awarded": 0,
+            "offset": 0,
+            "added": 0
+          }
+        },
+        "available": 1280,
+        "held": 0,
+        "debt": 0,
+        "orderStatus": "待接单",
+        "orderRevision": 2
+      }
+    },
+    {
+      "label": "开发夹具提供明确居民确认来源事件后",
+      "url": "http://127.0.0.1:19231/resident/?session=stage03-service-points-1796029799735#/pages/service/order?id=S02-ORDER-000101",
+      "visible": true,
+      "text": "本单积分\n便民服务积分 · V1\n每消费1.00元奖励1积分（最终向下取整）\n实际获得 59 积分\n抵销待扣回 0 分，本次新增可用 59 分。\n查看积分明细",
+      "facts": {
+        "source": {
+          "source": "便民服务",
+          "business": "S02-ORDER-000101",
+          "member": "resident-a",
+          "community": "C-A",
+          "amount": 5900,
+          "paidAt": "2026-11-30T17:10:00+08:00",
+          "sourceCode": "SERVICE",
+          "key": "便民服务:S02-ORDER-000101",
+          "rule": {
+            "name": "便民服务积分",
+            "kind": "earn",
+            "source": "便民服务",
+            "community": "C-A",
+            "enabled": true,
+            "method": "ratio",
+            "fixed": 5,
+            "unit": 100,
+            "points": 1,
+            "sourceCode": "SERVICE",
+            "minimumAmount": 0,
+            "cap": 0,
+            "id": "RULE-102",
+            "version": 1,
+            "everEnabled": true,
+            "updatedAt": "2026-11-30T09:10:00.179Z",
+            "operator": "平台管理员",
+            "effectiveAt": "2026-11-30T09:10:00.179Z",
+            "disabledAt": "",
+            "history": [
+              {
+                "name": "便民服务积分",
+                "kind": "earn",
+                "source": "便民服务",
+                "community": "C-A",
+                "enabled": true,
+                "method": "ratio",
+                "fixed": 5,
+                "unit": 100,
+                "points": 1,
+                "sourceCode": "SERVICE",
+                "minimumAmount": 0,
+                "cap": 0,
+                "id": "RULE-102",
+                "version": 1,
+                "everEnabled": true,
+                "updatedAt": "2026-11-30T09:10:00.179Z",
+                "operator": "平台管理员",
+                "effectiveAt": "2026-11-30T09:10:00.179Z",
+                "disabledAt": ""
+              }
+            ]
+          },
+          "lockedAt": "2026-11-30T17:10:00+08:00",
+          "completed": true,
+          "refunded": 0,
+          "refunds": [],
+          "reward": "RW-113",
+          "completedAt": "2026-11-30T09:10:00.278Z",
+          "residentConfirmed": true,
+          "sourceName": "便民服务",
+          "rewardSummary": {
+            "state": "awarded",
+            "expected": 59,
+            "awarded": 59,
+            "offset": 0,
+            "added": 59
+          }
+        },
+        "available": 1339,
+        "held": 0,
+        "debt": 0,
+        "orderStatus": "待接单",
+        "orderRevision": 2
+      }
+    },
+    {
+      "label": "刷新重入",
+      "url": "http://127.0.0.1:19231/resident/?session=stage03-service-points-1796029799735#/pages/service/order?id=S02-ORDER-000101",
+      "visible": true,
+      "text": "本单积分\n便民服务积分 · V1\n每消费1.00元奖励1积分（最终向下取整）\n实际获得 59 积分\n抵销待扣回 0 分，本次新增可用 59 分。\n查看积分明细",
+      "facts": {
+        "source": {
+          "source": "便民服务",
+          "business": "S02-ORDER-000101",
+          "member": "resident-a",
+          "community": "C-A",
+          "amount": 5900,
+          "paidAt": "2026-11-30T17:10:00+08:00",
+          "sourceCode": "SERVICE",
+          "key": "便民服务:S02-ORDER-000101",
+          "rule": {
+            "name": "便民服务积分",
+            "kind": "earn",
+            "source": "便民服务",
+            "community": "C-A",
+            "enabled": true,
+            "method": "ratio",
+            "fixed": 5,
+            "unit": 100,
+            "points": 1,
+            "sourceCode": "SERVICE",
+            "minimumAmount": 0,
+            "cap": 0,
+            "id": "RULE-102",
+            "version": 1,
+            "everEnabled": true,
+            "updatedAt": "2026-11-30T09:10:00.179Z",
+            "operator": "平台管理员",
+            "effectiveAt": "2026-11-30T09:10:00.179Z",
+            "disabledAt": "",
+            "history": [
+              {
+                "name": "便民服务积分",
+                "kind": "earn",
+                "source": "便民服务",
+                "community": "C-A",
+                "enabled": true,
+                "method": "ratio",
+                "fixed": 5,
+                "unit": 100,
+                "points": 1,
+                "sourceCode": "SERVICE",
+                "minimumAmount": 0,
+                "cap": 0,
+                "id": "RULE-102",
+                "version": 1,
+                "everEnabled": true,
+                "updatedAt": "2026-11-30T09:10:00.179Z",
+                "operator": "平台管理员",
+                "effectiveAt": "2026-11-30T09:10:00.179Z",
+                "disabledAt": ""
+              }
+            ]
+          },
+          "lockedAt": "2026-11-30T17:10:00+08:00",
+          "completed": true,
+          "refunded": 0,
+          "refunds": [],
+          "reward": "RW-113",
+          "completedAt": "2026-11-30T09:10:00.278Z",
+          "residentConfirmed": true,
+          "sourceName": "便民服务",
+          "rewardSummary": {
+            "state": "awarded",
+            "expected": 59,
+            "awarded": 59,
+            "offset": 0,
+            "added": 59
+          }
+        },
+        "available": 1339,
+        "held": 0,
+        "debt": 0,
+        "orderStatus": "待接单",
+        "orderRevision": 2
+      }
+    }
+  ],
+  "checks": {
+    "actualOrderDetailVisible": true,
+    "unconfirmedShowsExpectedOnly": true,
+    "confirmationFixtureShowsActualOffsetAndNet": true,
+    "stage02OrderUnchangedBySourceEvent": true,
+    "reentryNoDuplicateAward": true,
+    "noPageErrors": true,
+    "noExternalRequests": true
+  },
+  "pageErrors": [],
+  "blockedExternal": [],
+  "limitations": [
+    "订单通过现有 Service 开发调用建立和模拟支付，不是住户页面下单或真实支付交互。",
+    "居民确认仅为独立开发来源事件夹具，未新增或操作 Stage02 居民确认步骤，未把评价映射为确认。",
+    "此检查仅证明 H5 订单详情按来源事实显示预计和实际积分，不证明真实来源接入、微信工具或真机验证、lee 人工验收。"
+  ],
+  "confirmationFixture": {
+    "kind": "development-only-source-event",
+    "fact": {
+      "source": "便民服务",
+      "business": "S02-ORDER-000101",
+      "completed": true,
+      "residentConfirmed": true,
+      "completedAt": "2026-11-30T09:10:00.278Z"
+    },
+    "result": {
+      "id": "RW-113",
+      "member": "resident-a",
+      "quantity": 59,
+      "completedRecovery": 0,
+      "pendingRecovery": 0,
+      "at": "2026-11-30T09:10:00.278Z",
+      "source": "便民服务",
+      "business": "S02-ORDER-000101",
+      "trade": "",
+      "rule": {
+        "name": "便民服务积分",
+        "kind": "earn",
+        "source": "便民服务",
+        "community": "C-A",
+        "enabled": true,
+        "method": "ratio",
+        "fixed": 5,
+        "unit": 100,
+        "points": 1,
+        "sourceCode": "SERVICE",
+        "minimumAmount": 0,
+        "cap": 0,
+        "id": "RULE-102",
+        "version": 1,
+        "everEnabled": true,
+        "updatedAt": "2026-11-30T09:10:00.179Z",
+        "operator": "平台管理员",
+        "effectiveAt": "2026-11-30T09:10:00.179Z",
+        "disabledAt": "",
+        "history": [
+          {
+            "name": "便民服务积分",
+            "kind": "earn",
+            "source": "便民服务",
+            "community": "C-A",
+            "enabled": true,
+            "method": "ratio",
+            "fixed": 5,
+            "unit": 100,
+            "points": 1,
+            "sourceCode": "SERVICE",
+            "minimumAmount": 0,
+            "cap": 0,
+            "id": "RULE-102",
+            "version": 1,
+            "everEnabled": true,
+            "updatedAt": "2026-11-30T09:10:00.179Z",
+            "operator": "平台管理员",
+            "effectiveAt": "2026-11-30T09:10:00.179Z",
+            "disabledAt": ""
+          }
+        ]
+      },
+      "amount": 5900,
+      "completedAt": "2026-11-30T09:10:00.278Z",
+      "ledgerId": "PL-114",
+      "offset": 0,
+      "added": 59
+    }
+  }
+}

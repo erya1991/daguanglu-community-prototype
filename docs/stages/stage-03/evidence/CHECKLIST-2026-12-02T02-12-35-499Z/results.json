@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-02T02:12:37.294Z",
+  "environment": {
+    "platform": "darwin",
+    "node": "v24.14.0",
+    "browser": "158.0.8127.89"
+  },
+  "scope": "V1.5填写页技术验证；隔离临时浏览器上下文，全部填写仅自动测试，不是lee验收",
+  "url": "http://127.0.0.1:19231/web/stage03-acceptance/index.html",
+  "result": "PASS",
+  "checks": [
+    "32业务＋9样式＝41唯一填写行；新键默认未执行，不读取V1.4旧值",
+    "2条结果和多行特殊字符建议保存刷新；V1.4旧键逐字不变",
+    "Markdown下载保留41行、准确结果、多行和竖线／HTML字符转义",
+    "四种Web／移动尺寸无整页横向溢出",
+    "发布source.md与V1.5源文件字节一致；V1.4原人工报告与原下载文件字节和SHA一致",
+    "页面JavaScript错误0；测试采用新浏览器上下文，未触碰lee浏览器记录"
+  ],
+  "dimensions": [
+    {
+      "width": 1366,
+      "height": 768,
+      "scroll": 1366,
+      "client": 1366
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scroll": 1920,
+      "client": 1920
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scroll": 390,
+      "client": 390
+    },
+    {
+      "width": 414,
+      "height": 896,
+      "scroll": 414,
+      "client": 414
+    }
+  ],
+  "errors": [],
+  "originalReportSha256": "ee75accd033f130771da0804b5c2889351ceac9696fd7bebc3f89b61a35bb3eb",
+  "artifacts": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/.runtime/stage03/CHECKLIST-2026-12-02T02-12-35-499Z"
+}

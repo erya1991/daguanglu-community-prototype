@@ -1,0 +1,100 @@
+{
+  "sources": {
+    "main": "89c95165c5263b27efd809b502f77ca8ad855bf2",
+    "stage03": "352d394301a0453179432bb95ae6f42aba492714",
+    "mergeBase": "4ae6acedb871c6ada656ad9662d543f0a54d8592"
+  },
+  "patch": {
+    "sha256": "9ec0fdb6b6dc05f0fcb2cb6ba4ba7fd43c7dd38a50926d12eb4cbc3097fc14ca",
+    "conflicts": 14,
+    "verifiedPaths": 16,
+    "reproducedTree": "13aba0e105fa597585e3f7865ecfe3bdf7cd4dec"
+  },
+  "node": {
+    "command": "npm test",
+    "runtime": "v24.14.0",
+    "total": 321,
+    "pass": 317,
+    "fail": 0,
+    "skipped": 4,
+    "log": "npm-test.log"
+  },
+  "build": {
+    "command": "npm run build:preview -- --stage03",
+    "pass": [
+      "web",
+      "resident H5",
+      "merchant H5",
+      "staff H5"
+    ],
+    "log": "build-preview.log"
+  },
+  "types": {
+    "command": "miniapp/node_modules/.bin/vue-tsc --noEmit -p miniapp/apps/<app>-miniapp/tsconfig.json",
+    "pass": [
+      "resident",
+      "merchant",
+      "staff"
+    ]
+  },
+  "playwright": {
+    "reports": [
+      {
+        "file": "../BROWSER-2026-12-03T09-07-37-608Z/results.json",
+        "pass": 9
+      },
+      {
+        "file": "../PLAYWRIGHT-2026-12-03T09-07-38-282Z/results.json",
+        "pass": 7
+      },
+      {
+        "file": "../ADMIN-POINTS-2026-12-03T09-07-38-515Z/results.json",
+        "pass": 6
+      },
+      {
+        "file": "../STYLE-2026-12-03T09-14-15-098Z/results.json",
+        "pass": 6
+      },
+      {
+        "file": "../INTEGRATION-PUBLIC-2026-12-03T09-13-53-516Z/results.json",
+        "pass": 5
+      },
+      {
+        "file": "ordinary-h5.json",
+        "pass": 2
+      }
+    ],
+    "pass": 35,
+    "publicActionViewportChecks": {
+      "file": "../INTEGRATION-PUBLIC-ACTIONS-20261203/results.json",
+      "pass": 10
+    },
+    "checklistRecheck": "checklist.json"
+  },
+  "preview": {
+    "base": "http://127.0.0.1:19232",
+    "artifacts": {
+      "web": "2026-12-03T09:15:04.722Z",
+      "resident": "2026-12-03T09:15:08.828Z",
+      "merchant": "2026-12-03T09:15:12.927Z",
+      "staff": "2026-12-03T09:15:17.012Z"
+    },
+    "paths": {
+      "web": "/web/",
+      "resident": "/resident/",
+      "merchant": "/merchant/",
+      "staff": "/staff/",
+      "review": "/web/stage03-integration-acceptance/index.html"
+    }
+  },
+  "manual": {
+    "notRun": [
+      "AC03-B09",
+      "AC03-B10",
+      "AC03-B12",
+      "AC03-B13",
+      "AC03-B14"
+    ],
+    "preparedSamples": "manual-samples.json"
+  }
+}

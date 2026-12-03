@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "localPreview": {
+    "root": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03",
+    "pid": 1725,
+    "stage": "stage03",
+    "artifacts": {
+      "web": "2026-12-02T08:19:33.544Z",
+      "resident": "2026-12-02T08:19:39.222Z",
+      "merchant": "2026-12-02T08:19:43.516Z",
+      "staff": "2026-12-02T08:19:47.874Z"
+    }
+  },
+  "checklistRows": 41,
+  "checklistVersion": "1.6",
+  "oldResultsPreserved": true,
+  "quote": {
+    "points": 101,
+    "cashCents": 9899,
+    "paymentSubmitted": false
+  },
+  "pageErrors": []
+}

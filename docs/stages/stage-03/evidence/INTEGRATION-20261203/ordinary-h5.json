@@ -1,0 +1,124 @@
+{
+  "run": "ordinary-h5-1796289098978",
+  "at": "2026-12-03T09:11:38.983Z",
+  "base": "http://127.0.0.1:19232",
+  "preview": {
+    "root": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03-integration",
+    "pid": 17415,
+    "stage": "stage03",
+    "artifacts": {
+      "web": "2026-12-03T09:05:54.963Z",
+      "resident": "2026-12-03T09:06:00.521Z",
+      "merchant": "2026-12-03T09:06:04.948Z",
+      "staff": "2026-12-03T09:06:09.613Z"
+    }
+  },
+  "workspace": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03-integration",
+  "method": "专属无持久化浏览器上下文；使用 H5 确认缴费按钮及二次确认完成付款，Adapter 仅查询结果；不注入支付状态或修改规则",
+  "realPayment": false,
+  "manualAcceptance": false,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "results": [
+    {
+      "id": "ordinary-property-cash-success",
+      "session": "stage03-cash-h5-1796289098978",
+      "status": "PASS",
+      "urls": [
+        "http://127.0.0.1:19232/resident/?session=stage03-cash-h5-1796289098978#/pages/stage01/fees/index",
+        "http://127.0.0.1:19232/resident/?session=stage03-cash-h5-1796289098978#/pages/stage01/fees/pay?id=S1-BL-000002",
+        "http://127.0.0.1:19232/resident/?session=stage03-cash-h5-1796289098978#/pages/stage01/fees/pay?id=S1-BL-000002&kind=%25E7%2589%25A9%25E4%25B8%259A%25E8%25B4%25B9&payment=S1-PY-000008"
+      ],
+      "confirmation": "确认缴费\n收款方：青禾物业服务有限公司；应付 ¥100.00。\n取消\n确定",
+      "account": {
+        "id": "resident-a",
+        "name": "林悦",
+        "before": 1280,
+        "after": 1380,
+        "afterOriginalPaymentQuery": 1380
+      },
+      "bill": {
+        "id": "S1-BL-000002",
+        "beforeRemaining": 10000,
+        "afterRemaining": 0,
+        "newlyReconciled": 10000
+      },
+      "payment": {
+        "id": "S1-PY-000008",
+        "kind": "物业费",
+        "settlementAmount": 10000,
+        "pointsDiscount": 0,
+        "cashDue": 10000,
+        "cashPaid": 10000,
+        "paymentStatus": "成功",
+        "reconcileStatus": "成功",
+        "pointsUsed": 0,
+        "rewardSummary": {
+          "state": "awarded",
+          "expected": 100,
+          "awarded": 100,
+          "offset": 0,
+          "added": 100
+        }
+      },
+      "ledger": [
+        {
+          "id": "PL-114",
+          "type": "获取",
+          "quantity": 100,
+          "business": "S1-PY-000008",
+          "available": 1380
+        }
+      ],
+      "ui": {
+        "defaultPointsSwitch": false,
+        "before": "确认缴费\n青禾路10号 01幢 1单元 0101室\n2026-12-01 至 2026-12-31\n未结清\n本次缴费\n收款方\n青禾物业服务有限公司\n本次可结清金额\n¥100.00\n使用积分\n可用 1280 积分 · 本单最多 1280 积分\n积分抵扣\n¥0.00\n微信应付 ¥100.00\n预计获得 100 积分，支付并核销成功后发放。\n确认缴费\n账单详情 展开",
+        "result": "确认缴费\n青禾路10号 01幢 1单元 0101室\n2026-12-01 至 2026-12-31\n已结清\n成功\n核销 成功\n收款方\n青禾物业服务有限公司\n账单结清金额\n¥100.00\n积分抵扣\n¥0.00\n微信实付\n¥100.00\n积分处理：未使用\n本次选择 0 积分\n实际获得 100 积分\n缴费已确认\n普通凭证 S1-VOUCHER-000011\n查看积分明细\n查看付款记录\n查询原支付\n账单详情 展开"
+      },
+      "limitations": "仅独立 H5 会话与本地 Mock 支付/核销；不代表真实微信资金或负责人验收"
+    },
+    {
+      "id": "ordinary-parking-cash-without-points",
+      "session": "stage01-parking-h5-1796289098978",
+      "status": "PASS",
+      "urls": [
+        "http://127.0.0.1:19232/resident/?session=stage01-parking-h5-1796289098978#/pages/stage01/parking/temporary",
+        "http://127.0.0.1:19232/resident/?session=stage01-parking-h5-1796289098978#/pages/stage01/fees/pay?id=S1-TB-000012&kind=%E4%B8%B4%E5%81%9C",
+        "http://127.0.0.1:19232/resident/?session=stage01-parking-h5-1796289098978#/pages/stage01/fees/pay?id=S1-TB-000012&kind=%25E4%25B8%25B4%25E5%2581%259C&payment=S1-PY-000014"
+      ],
+      "confirmation": "确认缴费\n收款方：青禾物业服务有限公司；应付 ¥12.00。\n取消\n确定",
+      "account": {
+        "id": "resident-b",
+        "before": 380,
+        "after": 380
+      },
+      "bill": {
+        "id": "S1-TB-000012",
+        "beforeRemaining": 1200,
+        "afterRemaining": 0
+      },
+      "payment": {
+        "id": "S1-PY-000014",
+        "kind": "临停",
+        "pointsDiscount": 0,
+        "cashPaid": 1200,
+        "paymentStatus": "成功",
+        "reconcileStatus": "成功",
+        "points": null
+      },
+      "ledgerCount": 0,
+      "ui": {
+        "pointsSwitchCount": 0,
+        "result": "确认缴费\nPARK-20261105-018\nS1-TB-000012\n已结清\n成功\n核销 成功\n收款方\n青禾物业服务有限公司\n微信实付\n¥12.00\n缴费已确认\n普通凭证 S1-VOUCHER-000017\n查看付款记录\n查询原支付\n账单详情 展开"
+      },
+      "setup": "自动专属 stage01-* 会话的既有临停台账，默认住户resident-b，无额外状态注入",
+      "limitations": "本地台账现金支付与核销；不验证实际停车设备通行或真实微信资金"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "status": "PASS",
+  "completedAt": "2026-12-03T09:11:40.208Z"
+}

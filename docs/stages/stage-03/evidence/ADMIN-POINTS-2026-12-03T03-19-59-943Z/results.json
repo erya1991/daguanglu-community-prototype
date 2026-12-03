@@ -1,0 +1,73 @@
+{
+  "run": "ADMIN-POINTS-2026-12-03T03-19-59-943Z",
+  "base": "http://127.0.0.1:19231",
+  "session": "stage03-ADMIN-POINTS-2026-12-03T03-19-59-943Z",
+  "results": [
+    {
+      "id": "source-registration-name-and-resident-linkage",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-admin-points.mjs:101:12\n    at async step (file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-admin-points.mjs:58:24)\n    at async file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-admin-points.mjs:63:3"
+    },
+    {
+      "id": "source-first-rule-preview-award-and-history",
+      "status": "PASS",
+      "detail": {
+        "globalRuleAppliedTo": "C-B",
+        "preview": 7,
+        "actualAward": 7,
+        "historicalCap": 7,
+        "currentCap": 6
+      }
+    },
+    {
+      "id": "deduction-preview-readonly-and-configured-businesses",
+      "status": "FAIL",
+      "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.ivu-drawer:visible').last().locator('.s03-rule-fact').getByText('最多使用 1000 积分，抵扣 ¥10.00，微信应付 ¥70.00。', { exact: true }) to be visible\u001b[22m\n\n    at /Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-admin-points.mjs:230:52\n    at async step (/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-admin-points.mjs:58:24)\n    at async file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-admin-points.mjs:194:3"
+    },
+    {
+      "id": "deduction-business-registration-and-rule-selection",
+      "status": "PASS",
+      "detail": {
+        "registered": "USE-112",
+        "rule": "RULE-113",
+        "independentApiRequired": true,
+        "unmatchedApiCannotEnable": true,
+        "unregisteredRefusal": "请先在积分业务配置中登记抵扣业务"
+      }
+    },
+    {
+      "id": "account-row-ledger-adjustment-and-refresh",
+      "status": "PASS",
+      "detail": {
+        "before": 1280,
+        "after": 1283,
+        "refreshLedger": "PL-113"
+      }
+    },
+    {
+      "id": "property-admin-menu-direct-route-and-command-denial",
+      "status": "PASS",
+      "detail": [
+        {
+          "name": "source.save",
+          "error": "仅平台管理员可维护积分规则或调整积分"
+        },
+        {
+          "name": "deduction.save",
+          "error": "仅平台管理员可维护积分规则或调整积分"
+        },
+        {
+          "name": "rule.toggle",
+          "error": "仅平台管理员可维护积分规则或调整积分"
+        },
+        {
+          "name": "adjust",
+          "error": "仅平台管理员可维护积分规则或调整积分"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": ".runtime/stage03/ADMIN-POINTS-2026-12-03T03-19-59-943Z"
+}

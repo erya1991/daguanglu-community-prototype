@@ -1,0 +1,284 @@
+{
+  "run": "STYLE-2026-12-02T02-20-31-809Z",
+  "base": "http://127.0.0.1:19231",
+  "results": [
+    {
+      "id": "web-layout",
+      "status": "PASS",
+      "details": [
+        {
+          "route": "community/activities",
+          "width": 1366,
+          "columns": 4,
+          "rows": [
+            192,
+            192,
+            192,
+            192,
+            261
+          ],
+          "color": "rgb(23, 102, 191)",
+          "border": "0px",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "route": "points/rules",
+          "width": 1366,
+          "columns": 4,
+          "rows": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "color": "rgb(23, 102, 191)",
+          "border": "0px",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "route": "points/accounts",
+          "width": 1366,
+          "columns": 4,
+          "rows": [
+            193,
+            193,
+            193,
+            193,
+            262
+          ],
+          "color": "rgb(23, 102, 191)",
+          "border": "0px",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "route": "community/activities",
+          "width": 1920,
+          "columns": 4,
+          "rows": [
+            192,
+            192,
+            192,
+            192,
+            261
+          ],
+          "color": "rgb(23, 102, 191)",
+          "border": "0px",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "route": "points/rules",
+          "width": 1920,
+          "columns": 4,
+          "rows": [
+            193,
+            193,
+            193,
+            193
+          ],
+          "color": "rgb(23, 102, 191)",
+          "border": "0px",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "route": "points/accounts",
+          "width": 1920,
+          "columns": 4,
+          "rows": [
+            193,
+            193,
+            193,
+            193,
+            262
+          ],
+          "color": "rgb(23, 102, 191)",
+          "border": "0px",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "id": "activity-draft-publish-carousel",
+      "status": "PASS",
+      "details": {
+        "activity": "ACT-113",
+        "formStates": {
+          "uploadDisabled": true,
+          "saving": true
+        },
+        "draftRequired": [
+          "名称"
+        ],
+        "coverAndBodyPreview": true,
+        "downRevokesAttachment": true
+      }
+    },
+    {
+      "id": "rules-adjust-and-property-role",
+      "status": "PASS",
+      "details": {
+        "adjusted": 1281,
+        "propertyCanEditActivity": true,
+        "propertyCanQuery": true,
+        "propertyRuleMenu": false,
+        "propertyAdjustment": false,
+        "narrowDrawer": 500
+      }
+    },
+    {
+      "id": "payment-and-ledger",
+      "status": "PASS",
+      "details": {
+        "member": "resident-a",
+        "bill": "S1-BL-000002",
+        "payment": "S1-PY-000008",
+        "settled": 100,
+        "discount": 10,
+        "wechat": 90,
+        "available": 370,
+        "held": 0,
+        "hit": {
+          "height": 44,
+          "font": "14px",
+          "top": 6,
+          "bottom": 6,
+          "color": "rgb(24, 69, 74)"
+        },
+        "web": [
+          "¥100.00",
+          "¥10.00",
+          "¥90.00"
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "web-activities-1366x768.png",
+      "name": "web-activities",
+      "width": 1366,
+      "height": 768,
+      "route": "#/community/activities"
+    },
+    {
+      "file": "web-rules-1366x768.png",
+      "name": "web-rules",
+      "width": 1366,
+      "height": 768,
+      "route": "#/points/rules"
+    },
+    {
+      "file": "web-accounts-1366x768.png",
+      "name": "web-accounts",
+      "width": 1366,
+      "height": 768,
+      "route": "#/points/accounts"
+    },
+    {
+      "file": "web-activities-1920x1080.png",
+      "name": "web-activities",
+      "width": 1920,
+      "height": 1080,
+      "route": "#/community/activities"
+    },
+    {
+      "file": "web-rules-1920x1080.png",
+      "name": "web-rules",
+      "width": 1920,
+      "height": 1080,
+      "route": "#/points/rules"
+    },
+    {
+      "file": "web-accounts-1920x1080.png",
+      "name": "web-accounts",
+      "width": 1920,
+      "height": 1080,
+      "route": "#/points/accounts"
+    },
+    {
+      "file": "resident-activity-detail-390x844.png",
+      "name": "resident-activity-detail",
+      "width": 390,
+      "height": 844,
+      "route": "#/pages/stage03/activity?id=ACT-113"
+    },
+    {
+      "file": "resident-activities-390x844.png",
+      "name": "resident-activities",
+      "width": 390,
+      "height": 844,
+      "route": "#/pages/stage03/activities"
+    },
+    {
+      "file": "web-activity-detail-1366x768.png",
+      "name": "web-activity-detail",
+      "width": 1366,
+      "height": 768,
+      "route": "#/community/activities"
+    },
+    {
+      "file": "web-rule-edit-1366x768.png",
+      "name": "web-rule-edit",
+      "width": 1366,
+      "height": 768,
+      "route": "#/points/rules"
+    },
+    {
+      "file": "web-rule-versions-1366x768.png",
+      "name": "web-rule-versions",
+      "width": 1366,
+      "height": 768,
+      "route": "#/points/rules"
+    },
+    {
+      "file": "web-adjustment-1366x768.png",
+      "name": "web-adjustment",
+      "width": 1366,
+      "height": 768,
+      "route": "#/points/accounts"
+    },
+    {
+      "file": "web-account-1366x768.png",
+      "name": "web-account",
+      "width": 1366,
+      "height": 768,
+      "route": "#/points/accounts"
+    },
+    {
+      "file": "resident-points-390x844.png",
+      "name": "resident-points",
+      "width": 390,
+      "height": 844,
+      "route": "#/pages/stage03/points"
+    },
+    {
+      "file": "resident-payment-confirm-390x844.png",
+      "name": "resident-payment-confirm",
+      "width": 390,
+      "height": 844,
+      "route": "#/pages/stage01/fees/pay?id=S1-BL-000002&kind=%25E7%2589%25A9%25E4%25B8%259A%25E8%25B4%25B9"
+    },
+    {
+      "file": "resident-payment-result-390x844.png",
+      "name": "resident-payment-result",
+      "width": 390,
+      "height": 844,
+      "route": "#/pages/stage01/fees/pay?id=S1-BL-000002&kind=%25E7%2589%25A9%25E4%25B8%259A%25E8%25B4%25B9&payment=S1-PY-000008"
+    },
+    {
+      "file": "web-payment-record-1366x768.png",
+      "name": "web-payment-record",
+      "width": 1366,
+      "height": 768,
+      "route": "#/property/payments?tab=payments&detail=payments&id=S1-PY-000008"
+    },
+    {
+      "file": "resident-ledger-dates-414x896.png",
+      "name": "resident-ledger-dates",
+      "width": 414,
+      "height": 896,
+      "route": "#/pages/stage03/ledger"
+    }
+  ],
+  "errors": [],
+  "blocked": []
+}

@@ -9,6 +9,7 @@ export type BusinessCommand='save'|'apply'|'withdraw'|'review'|'profile'|'status
 export interface CommandResult{id:string;message:string;workorderId?:string}
 export interface Stage00Service{
  stage01:Stage01Service;
+ stage03:Stage03Service;
  service:ServicePrototypeService;
  app:string;session:string;context():DemoContext;onChange(listener:()=>void):()=>void
  start():Promise<DemoInfo>;info():Promise<DemoInfo>;identity(account:string,role:string):Promise<DemoInfo>
@@ -35,3 +36,5 @@ export type ServiceOrderStage = '待付款'|'待接单'|'待服务'|'待评价'|
 /** Addresses are resident-owned, independent from service reset and immutable order snapshots. */
 export interface ServiceAddress extends DemoRecord { 联系人姓名:string; 联系人电话:string; 省份:string; 城市:string; 区县:string; 所属社区:string; 所属小区?:string; 详细地址:string; 默认地址:boolean }
 export interface ServicePrototypeService { preflight(data:Record<string,any>):Promise<{valid:boolean;amount:string}>; query(table:string,filters?:Record<string,any>):Promise<DemoRecord[]>; record(table:string,id:string):Promise<any>; options():Promise<any>; overview(filters?:Record<string,any>):Promise<any>; command(name:string,p?:Record<string,any>):Promise<any>; auxiliary(name:string,p?:Record<string,any>):Promise<any>; reset():Promise<void>; draft(key:string,data?:Record<string,any>|null):Promise<any>; upload(file:any,options?:Record<string,any>):Promise<any>; attachment(p:Record<string,any>):Promise<any>; accounts():Promise<any[]> }
+
+export interface Stage03Service { options():Promise<any>; query(table:string,filters?:Record<string,any>):Promise<any[]>; record(table:string,id?:string):Promise<any>; quote(p:Record<string,any>):Promise<any>; preview(p:{rule:Record<string,any>;amount?:number;available?:number;points?:number}):Promise<any>; command(name:string,p?:Record<string,any>):Promise<any>; upload(file:any):Promise<any>; attachment(p:Record<string,any>):Promise<any> }

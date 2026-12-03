@@ -1,0 +1,156 @@
+{
+  "run": "BROWSER-2026-11-16T10-19-07-627Z",
+  "base": "http://127.0.0.1:19231",
+  "session": "stage03-BROWSER-2026-11-16T10-19-07-627Z",
+  "results": [
+    {
+      "id": "activity-create-publish-view-withdraw",
+      "acs": [
+        "AC03-A01",
+        "AC03-A02",
+        "AC03-A03",
+        "AC03-A04",
+        "AC03-A05"
+      ],
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('社区活动', { exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <span>社区活动</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <img src=\"blob:http://127.0.0.1:19231/4669baa7-35f9-473a-a29e-02bfa3d15c42\"/> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <img src=\"blob:http://127.0.0.1:19231/4669baa7-35f9-473a-a29e-02bfa3d15c42\"/> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <uni-movable-view>…</uni-movable-view> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  14 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <img src=\"blob:http://127.0.0.1:19231/4669baa7-35f9-473a-a29e-02bfa3d15c42\"/> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <img src=\"blob:http://127.0.0.1:19231/4669baa7-35f9-473a-a29e-02bfa3d15c42\"/> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <uni-movable-view>…</uni-movable-view> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <uni-movable-view>…</uni-movable-view> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <img src=\"blob:http://127.0.0.1:19231/4669baa7-35f9-473a-a29e-02bfa3d15c42\"/> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n    at D:\\git\\daguanglu-community-prototype-stage03\\scripts\\browser-stage03.mjs:48:191\n    at async step (D:\\git\\daguanglu-community-prototype-stage03\\scripts\\browser-stage03.mjs:17:49)\n    at async file:///D:/git/daguanglu-community-prototype-stage03/scripts/browser-stage03.mjs:19:1"
+    },
+    {
+      "id": "rule-edit-version-and-role-permissions",
+      "acs": [
+        "AC03-B01",
+        "AC03-B02",
+        "AC03-B03",
+        "AC03-B06",
+        "AC03-C01"
+      ],
+      "status": "PASS",
+      "detail": "Web修改签到为7积分产生V2；物业无法访问规则或调用维护／调整动作"
+    },
+    {
+      "id": "resident-signin-ledger-reentry",
+      "acs": [
+        "AC03-B04",
+        "AC03-B05",
+        "AC03-B07",
+        "AC03-B08"
+      ],
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('签到领取积分', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <uni-button id=\"\" class=\"primary\" data-v-d609cd7f=\"\">签到领取积分</uni-button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <img src=\"blob:http://127.0.0.1:19231/4669baa7-35f9-473a-a29e-02bfa3d15c42\"/> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <img src=\"blob:http://127.0.0.1:19231/4669baa7-35f9-473a-a29e-02bfa3d15c42\"/> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <uni-movable-view>…</uni-movable-view> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  14 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <img src=\"blob:http://127.0.0.1:19231/4669baa7-35f9-473a-a29e-02bfa3d15c42\"/> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <img src=\"blob:http://127.0.0.1:19231/4669baa7-35f9-473a-a29e-02bfa3d15c42\"/> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <uni-movable-view>…</uni-movable-view> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <uni-movable-view>…</uni-movable-view> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <img src=\"blob:http://127.0.0.1:19231/4669baa7-35f9-473a-a29e-02bfa3d15c42\"/> from <div id=\"u-a-p\" data-v-app=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n    at D:\\git\\daguanglu-community-prototype-stage03\\scripts\\browser-stage03.mjs:72:48\n    at async step (D:\\git\\daguanglu-community-prototype-stage03\\scripts\\browser-stage03.mjs:17:49)\n    at async file:///D:/git/daguanglu-community-prototype-stage03/scripts/browser-stage03.mjs:69:1"
+    },
+    {
+      "id": "property-payment-ui-exact-example",
+      "acs": [
+        "AC03-B11",
+        "AC03-B15",
+        "AC03-B20"
+      ],
+      "status": "PASS",
+      "detail": {
+        "available": 370,
+        "held": 0,
+        "used": 1000
+      }
+    },
+    {
+      "id": "unknown-query-and-cross-member-exclusion",
+      "acs": [
+        "AC03-B17",
+        "AC03-B18",
+        "AC03-B19",
+        "AC03-B21"
+      ],
+      "status": "PASS",
+      "detail": {
+        "race": [
+          {
+            "ok": true,
+            "id": "S1-PY-000008"
+          },
+          {
+            "ok": false,
+            "error": "原单已有付款处理中或已支付，请查询原记录"
+          }
+        ],
+        "recovered": {
+          "available": 370,
+          "held": 0
+        }
+      }
+    },
+    {
+      "id": "field-reachability-and-layout",
+      "acs": [
+        "AC03-C01",
+        "AC03-C02",
+        "AC03-C03"
+      ],
+      "status": "PASS",
+      "detail": [
+        {
+          "route": "community/activities",
+          "width": 1366,
+          "noOverflow": true
+        },
+        {
+          "route": "points/rules",
+          "width": 1366,
+          "noOverflow": true
+        },
+        {
+          "route": "points/accounts",
+          "width": 1366,
+          "noOverflow": true
+        },
+        {
+          "route": "community/activities",
+          "width": 1920,
+          "noOverflow": true
+        },
+        {
+          "route": "points/rules",
+          "width": 1920,
+          "noOverflow": true
+        },
+        {
+          "route": "points/accounts",
+          "width": 1920,
+          "noOverflow": true
+        },
+        {
+          "route": "pages/stage03/activities",
+          "width": 390,
+          "noOverflow": true
+        },
+        {
+          "route": "pages/stage03/points",
+          "width": 390,
+          "noOverflow": true
+        },
+        {
+          "route": "pages/stage03/ledger",
+          "width": 390,
+          "noOverflow": true
+        },
+        {
+          "route": "pages/stage03/activities",
+          "width": 414,
+          "noOverflow": true
+        },
+        {
+          "route": "pages/stage03/points",
+          "width": 414,
+          "noOverflow": true
+        },
+        {
+          "route": "pages/stage03/ledger",
+          "width": 414,
+          "noOverflow": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": ".runtime\\stage03\\BROWSER-2026-11-16T10-19-07-627Z"
+}

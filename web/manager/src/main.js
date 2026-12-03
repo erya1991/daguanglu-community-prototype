@@ -7,6 +7,7 @@ import './styles/theme.less'
 import './styles/stage00.scss'
 import './styles/stage01.scss'
 import './styles/business-actions.scss'
+import './styles/stage03.scss'
 import App from './App.vue'
 import { service } from './services/foundation'
 Vue.use(ViewUI)
@@ -45,6 +46,10 @@ const router = new VueRouter({
     { path: '/service/overview', component: () => import('./views/service/ServiceWorkspace.vue'), props: {table:'overview'}, meta:{service:true,title:'服务经营'} },
     { path: '/service/funds', component: () => import('./views/service/ServiceWorkspace.vue'), props: {table:'funds'}, meta:{service:true,title:'服务资金'} },
     { path: '/service/exceptions', component: () => import('./views/service/ServiceWorkspace.vue'), props: {table:'exceptions'}, meta:{service:true,title:'资金异常核查'} },
+    { path:'/community/activities',component:()=>import('./views/stage03/Activities.vue'),meta:{stage03:true,title:'活动管理'} },
+    { path:'/points/sources',component:()=>import('./views/stage03/Sources.vue'),meta:{stage03:true,title:'积分业务配置'} },
+    { path:'/points/rules',component:()=>import('./views/stage03/Rules.vue'),meta:{stage03:true,title:'积分规则'} },
+    { path:'/points/accounts',component:()=>import('./views/stage03/Accounts.vue'),meta:{stage03:true,title:'积分账户'} },
     { path: '/:table?', component: () => import('./views/Workspace.vue') },
   ],
 })

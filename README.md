@@ -1,5 +1,7 @@
 # 大光路物业运营平台需求与演示原型
 
+当前工作区为 Stage03 集成候选，合入 main `89c9516` 与冻结 Stage03 `352d394`，保留 main 的 Stage00～02 成果和 Stage03 活动、积分能力。A03人工通过保持，B09／B10／B12～14按[集成五项清单](docs/stages/stage-03/集成人工验收清单.md)复验。[集成填写页](http://127.0.0.1:19232/web/stage03-integration-acceptance/index.html) · [原V1.7填写页](http://127.0.0.1:19232/web/stage03-acceptance/index.html) · [项目上下文](PROJECT_CONTEXT.md)
+
 > 历史记录（2026-11-11）：当时工作区已语义整合 demo/2026-11-10-mobile-integration 未提交的移动与 Stage02 内容及 Stage01 最新工单整改。本地局域网预览见 Stage01、Stage02 RESULT；这不是 Git 合并提交或人工验收通过。
 
 仓库名称：`daguanglu-community-prototype`。
@@ -8,7 +10,7 @@
 
 ## 当前统一交付
 
-当前工作目录为 `D:\git\daguanglu-community-prototype`，统一使用 `main` 的完整代码与文档。Stage02 V1.2 已按负责人授权在本地冻结，包含 Stage00／01 受影响的公共展示。以冻结记录中的基线提交和本地文件增量定位版本。
+当前集成工作区为 `/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03-integration`，分支 `codex/integration-stage03-20261203`。Stage02 V1.2 R4及Stage03冻结历史分别保留；现有候选树核对已完成，实际集成测试、提交和人工状态见[Stage03 RESULT集成记录](docs/stages/stage-03/RESULT.md#stage03-main-integration)。冻结工作区和商城源仓不修改。
 
 | 使用目的 | 当前入口 |
 | --- | --- |
@@ -18,7 +20,23 @@
 | 验证、版本与运行 | [RESULT 冻结记录](docs/stages/stage-02/RESULT.md#stage02-freeze-r4)、[本地验证证据](docs/stages/stage-02/evidence/freeze-20261119-list4/verification.json) |
 | 固定Stage02版本 | Stage02-V1.2-20261119-R4，基于 main@f724ebf 和[冻结文件清单](docs/stages/stage-02/evidence/freeze-20261119-list4/manifest.json) |
 
-已有依赖及产物时，在仓库根目录执行 `npm run preview -- --stage02`，本地入口为 http://127.0.0.1:19221 。修改源码后执行 `npm run build:preview` 再预览。全新检出先按下方“公共工程安装与运行”恢复锁定依赖；各端验收使用清单中的同一会话。实际Git推送状态以远端SHA核对为准，Git交付不代表Stage02人工验收或真实资金联调通过。
+Stage02历史冻结入口：已有依赖及产物时，在仓库根目录执行 `npm run preview -- --stage02`，本地入口为 http://127.0.0.1:19221 。修改源码后执行 `npm run build:preview` 再预览。全新检出先按下方“公共工程安装与运行”恢复锁定依赖；各端验收使用清单中的同一会话。实际Git推送状态以远端SHA核对为准，Git交付不代表Stage02人工验收或真实资金联调通过。
+
+## 集成版本本地操作
+
+集成预览为 `http://127.0.0.1:19232`，Web与住户、商户、管理端H5同源。四个人工业务会话及浏览器准备方法见[集成人工验证指南](docs/stages/stage-03/集成人工验证指南.md)，旧V1.7与新集成填写分别保存。
+
+| 操作 | 命令／说明 |
+| --- | --- |
+| 业务回归 | `npm test`；只按本轮实际输出计数 |
+| Web＋三端H5构建 | `npm run build:preview -- --stage03`；使用仓内既有锁定依赖及`.runtime`工具 |
+| 发布两份填写页 | `node scripts/publish-stage03-checklist.mjs --all`；构建后恢复旧V1.7和集成页 |
+| 仅发布集成页 | `node scripts/publish-stage03-checklist.mjs --integration` |
+| 打开已预置人工样例 | `node scripts/prepare-stage03-integration-review.mjs --open`；在其专用Chrome窗口完成五项，沿用独立配置中的既有记录 |
+| 预览 | 使用本轮实际服务19232，启动参数与环境记录见RESULT；不覆盖冻结版19231 |
+| 实际验证结果 | Node321项：317通过、4既有跳过、0失败；四端构建／三端类型通过；浏览器35组＋公共按钮10组合通过。[证据与人工边界](docs/stages/stage-03/RESULT.md#stage03-main-integration) |
+
+旧`npm run preview -- --stage02`和19221用于Stage02历史冻结说明，不是本次集成入口。生产后端、真实支付、微信真机、公网部署和实际研发接收尚未纳入本轮交付。
 
 ## 历史阶段记录
 
@@ -53,6 +71,7 @@ Stage00文档整合、复核、实施自测及本地Git检查点属于此前记�
 
 | 文件 | 用途 |
 |---|---|
+| [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | 当前产品、架构、权限及交付决定 |
 | [AGENTS.md](AGENTS.md) | Codex 工作边界、读取顺序、模拟与验证要求 |
 | [WORKFLOW.md](docs/WORKFLOW.md) | 需求、评审、原型、交接、变更与生产反馈流程 |
 | [OVERALL_REQUIREMENTS.md](docs/OVERALL_REQUIREMENTS.md) | 总体范围、角色对象、业务关系和公共原则 |
@@ -80,10 +99,10 @@ Stage00文档整合、复核、实施自测及本地Git检查点属于此前记�
 
 | Stage | 名称 | 当前状态 |
 |---|---|---|
-| 00 | 公共基础与协作约定 | 原型待人工验收；构建与H5自测通过，微信及部分视觉证据受阻 |
+| 00 | 公共基础与协作约定 | Web／H5原型人工通过；微信暂缓，原验收历史保留 |
 | 01 | 物业收费停车与统一事件闭环 | V0.3设计基线保留；01A／01B联合原型已实现，自测见RESULT，待lee统一人工验收 |
-| 02 | 便民服务闭环 | V1.2实现与公共规范纳入main统一交付，待lee人工复验；见当前清单及RESULT |
-| 03 | 活动与积分运营 | 未启动；活动暂由lee负责 |
+| 02 | 便民服务闭环 | V1.2 R4在main冻结；本次保留其主线、权限及公共组件 |
+| 03 | 活动与积分运营 | 352d394已冻结并进入集成候选；A03通过，五项待集成后人工复验 |
 | 04 | 网格党建与安全协同 | 未启动；业务及外部条件需并行确认 |
 | 05 | 运营汇总与整体交付 | 未启动；消息权限统计随各业务同步定义 |
 

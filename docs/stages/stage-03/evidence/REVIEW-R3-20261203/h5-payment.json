@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "base": "http://127.0.0.1:19231",
+  "session": "stage03-r3-payment-1796268032167",
+  "bill": "S03-100",
+  "amountCents": 10000,
+  "quote101CashCents": 9899,
+  "pointsUsed": 1000,
+  "cashPaidCents": 9000,
+  "award": 90,
+  "newBalance": 370,
+  "pageErrors": []
+}

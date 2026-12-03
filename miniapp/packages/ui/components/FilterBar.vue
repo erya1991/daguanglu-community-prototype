@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-const props=withDefaults(defineProps<{modelValue?:string; placeholder?:string; filters?:any[]; hasMore?:boolean; activeMore?:boolean}>(),{modelValue:'',placeholder:'搜索名称或编号',filters:()=>[],hasMore:false,activeMore:false});
+const props=withDefaults(defineProps<{hideSearch?:boolean; modelValue?:string; placeholder?:string; filters?:any[]; hasMore?:boolean; activeMore?:boolean}>(),{modelValue:'',placeholder:'搜索名称或编号',filters:()=>[],hasMore:false,activeMore:false});
 const emit=defineEmits<{ 'update:modelValue':[string]; filter:[string,string]; open:[]; apply:[]; reset:[]; cancel:[]; panel:[string] }>();
 const opened=ref('');
 const current=computed(()=>props.filters.find(f=>f.key===opened.value));
@@ -13,7 +13,7 @@ defineExpose({close});
 function searchInput(event:any){emit('update:modelValue',event.detail.value)}
 </script>
 <template><view class="filter-bar" :class="{expanded:!!opened}">
-  <view class="filter-search"><text class="search-icon">⌕</text><input :value="modelValue" :placeholder="placeholder" :maxlength="-1" confirm-type="search" @input="searchInput"/><button v-if="modelValue" aria-label="清空搜索" @click="emit('update:modelValue','')">×</button><slot name="shortcut"/></view>
+  <view v-if="!hideSearch" class="filter-search"><text class="search-icon">⌕</text><input :value="modelValue" :placeholder="placeholder" :maxlength="-1" confirm-type="search" @input="searchInput"/><button v-if="modelValue" aria-label="清空搜索" @click="emit('update:modelValue','')">×</button><slot name="shortcut"/></view>
   <view v-if="filters.length||hasMore" class="filter-triggers"><button v-for="f in filters" :key="f.key" :class="{active:!!f.value||opened===f.key,wide:f.wide}" @click="toggle(f.key)"><text>{{f.value?label(f):f.label}}</text><text class="arrow">{{opened===f.key?'▴':'▾'}}</text></button><button v-if="hasMore" :class="{active:activeMore||opened==='more'}" @click="toggle('more')">更多<text class="arrow">{{opened==='more'?'▴':'▾'}}</text></button></view>
   <view v-if="opened" class="filter-backdrop" @click="close"/>
   <view v-if="current?.custom" class="filter-options"><slot name="panel" :filter-key="current.key"/></view>

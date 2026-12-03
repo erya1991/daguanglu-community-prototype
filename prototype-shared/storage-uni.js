@@ -1,3 +1,4 @@
+import * as stage03 from './stage03/index.js'
 import * as serviceDomain from './service/index.js'
 import * as stage01 from './stage01/index.js'
 import { attachmentIsReferenced } from './stage01/upgrade.js'
@@ -30,7 +31,7 @@ export function createUniAdapter(app) {
     listeners = [],
     queue = Promise.resolve()
   context = upgradeIdentity(context, app)
-  const read = () => { const stored = uni.getStorageSync(key); const s = stored || createSeed(); upgradeState(s); upgradeProductState(s); stage01.prepare(s, stored ? "" : "stage01-wechat"); seedStage01(s); if (serviceDomain.prepare(s, "stage02-wechat") && stored) uni.setStorageSync(key, s); return s },
+  const read = () => { const stored = uni.getStorageSync(key); const s = stored || createSeed(); upgradeState(s); upgradeProductState(s); stage01.prepare(s, stored ? "" : "stage01-wechat"); seedStage01(s); const serviceChanged = serviceDomain.prepare(s, "stage02-wechat"); stage03.prepare(s,"stage03-wechat"); if (serviceChanged && stored) uni.setStorageSync(key, s); return s },
     save = (s) => uni.setStorageSync(key, s)
   let cleanupPromise
   async function ensureStage01Cleanup() {
@@ -213,12 +214,14 @@ export function createUniAdapter(app) {
       const state=read(),m=state.attachments[id]
       if (!m || m.owner !== context.account) throw Error('无权读取本地附件')
       if(m.stage02)serviceDomain.attachmentId(state,context,{attachmentId:id})
+        if(m.stage03)stage03.attachmentId(state,context,{attachmentId:id})
       return m
     },
     async attachment(p) {
       const s = read(),
         id = authorizeAttachment(s, context, p)
       if(s.attachments[id]?.stage02)serviceDomain.attachmentId(s,context,{attachmentId:id})
+        if(s.attachments[id]?.stage03)stage03.attachmentId(s,context,{attachmentId:id})
       return s.attachments[id]
     },
   }
@@ -243,7 +246,7 @@ export function createUniAdapter(app) {
     record: async (table, id) => serviceDomain.record(read(), context, table, id),
     options: async () => serviceDomain.options(read(), context),
     overview: async filters => serviceDomain.overview(read(), context, filters),
-    command: (name, p = {}) => stage01Write(s => serviceDomain.command(s, context, name, p)),
+    command: (name, p = {}) => stage01Write(s => {const r=serviceDomain.command(s,context,name,p);stage03.bridgeService(s,context);return r}),
     auxiliary: (name, p = {}) => stage01Write(s => serviceDomain.auxiliary(s, context, name, p)),
     async reset() {
       const files=Object.values(read().attachments).filter(f => f.stage02 && f.path).map(f=>f.path)
@@ -271,5 +274,15 @@ export function createUniAdapter(app) {
     },
     accounts: async () => serviceDomain.accounts(read(), context),
   }
-  return api
+  api.stage03 = {
+ options: async()=>stage03.options(read(),context), query: async(t,f)=>stage03.query(read(),context,t,f),
+ record: async(t,id)=>stage03.record(read(),context,t,id), quote: async p=>stage03.propertyQuote(read(),context,p), preview: async p=>stage03.preview(read(),context,p),
+ command: (n,p={})=>stage01Write(s=>stage03.command(s,context,n,p)),
+ async upload(file) {
+ const o=await api.stage03.options();if(!['platform','property'].includes(o.actor.role))throw new DomainError('无权上传活动图片')
+ const r=await api.upload(file);await stage01Write(s=>Object.assign(s.attachments[r.id],{stage03:true,status:'成功',type:file.type||'image/jpeg'}));return r
+ },
+ async attachment(p) {const s=read(),m=s.attachments[stage03.attachmentId(s,context,p)];if(!m.path&&!m.asset)throw new DomainError('图片已失效，请重新上传');return {...m,path:m.path||m.asset}}
+ }
+ return api
 }

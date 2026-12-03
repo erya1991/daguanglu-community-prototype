@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-20T01:13:23.284Z",
+  "base": "http://127.0.0.1:19231",
+  "manualSession": "stage03-lee-20261120",
+  "probe": "Edge disposable browser context",
+  "tests": {
+    "checklist": {
+      "initial": "39 未执行",
+      "business": 30,
+      "style": 9,
+      "canonicalOrder": true,
+      "downloadableBlankMatchesSource": true,
+      "editReloadDownloadPrint": true,
+      "sizes": [
+        [
+          1366,
+          768
+        ],
+        [
+          1920,
+          1080
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          414,
+          896
+        ]
+      ]
+    },
+    "linkedRoutes": [
+      {
+        "link": "http://127.0.0.1:19231/resident/?session=stage03-lee-20261120#/pages/stage01/fees/index",
+        "status": 200,
+        "rendered": true
+      },
+      {
+        "link": "http://127.0.0.1:19231/web/?session=stage03-lee-20261120#/points/accounts",
+        "status": 200,
+        "rendered": true
+      },
+      {
+        "link": "http://127.0.0.1:19231/resident/?session=stage03-lee-20261120#/pages/stage03/ledger",
+        "status": 200,
+        "rendered": true
+      },
+      {
+        "link": "http://127.0.0.1:19231/web/?session=stage03-lee-20261120#/property/payments",
+        "status": 200,
+        "rendered": true
+      },
+      {
+        "link": "http://127.0.0.1:19231/web/?session=stage03-lee-20261120#/community/activities",
+        "status": 200,
+        "rendered": true
+      },
+      {
+        "link": "http://127.0.0.1:19231/web/?session=stage03-lee-20261120#/points/rules",
+        "status": 200,
+        "rendered": true
+      },
+      {
+        "link": "http://127.0.0.1:19231/resident/?session=stage03-lee-20261120#/pages/home/index",
+        "status": 200,
+        "rendered": true
+      },
+      {
+        "link": "http://127.0.0.1:19231/resident/?session=stage03-lee-20261120#/pages/stage03/activities",
+        "status": 200,
+        "rendered": true
+      },
+      {
+        "link": "http://127.0.0.1:19231/resident/?session=stage03-lee-20261120#/pages/stage03/points",
+        "status": 200,
+        "rendered": true
+      },
+      {
+        "link": "http://127.0.0.1:19231/merchant/?session=stage03-lee-20261120#/pages/service/qualification",
+        "status": 200,
+        "rendered": true
+      },
+      {
+        "link": "http://127.0.0.1:19231/staff/?session=stage03-lee-20261120#/pages/stage01/charges/index",
+        "status": 200,
+        "rendered": true
+      }
+    ],
+    "pageErrors": [],
+    "businessBrowser": {
+      "run": "BROWSER-2026-11-20T01-07-15-608Z",
+      "session": "stage03-BROWSER-2026-11-20T01-07-15-608Z",
+      "passed": 6,
+      "externalRequests": 0,
+      "pageErrors": 0
+    }
+  },
+  "service": {
+    "root": "D:\\git\\daguanglu-community-prototype-stage03",
+    "pid": 20644,
+    "stage": "stage03",
+    "artifacts": {
+      "web": "2026-11-20T01:02:17.213Z",
+      "resident": "2026-11-20T01:02:38.490Z",
+      "merchant": "2026-11-20T01:02:55.157Z",
+      "staff": "2026-11-20T01:03:12.162Z"
+    }
+  }
+}

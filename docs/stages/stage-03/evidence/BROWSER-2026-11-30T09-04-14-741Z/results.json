@@ -1,0 +1,133 @@
+{
+  "run": "BROWSER-2026-11-30T09-04-14-741Z",
+  "base": "http://127.0.0.1:19231",
+  "session": "stage03-BROWSER-2026-11-30T09-04-14-741Z",
+  "results": [
+    {
+      "id": "activity-create-publish-view-withdraw",
+      "acs": [
+        "AC03-A01",
+        "AC03-A02",
+        "AC03-A03",
+        "AC03-A04",
+        "AC03-A05"
+      ],
+      "status": "PASS",
+      "detail": "真实页面完成上传、编辑、发布、住户查看、下架旧链接失效及删除；已结束退出轮播"
+    },
+    {
+      "id": "rule-edit-version-and-role-permissions",
+      "acs": [
+        "AC03-B01",
+        "AC03-B02",
+        "AC03-B03",
+        "AC03-B06",
+        "AC03-C01"
+      ],
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.ivu-table-body tr').filter({ hasText: '每日签到' }).first().getByRole('button', { name: '编辑', exact: true })\u001b[22m\n\n    at /Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03.mjs:58:55\n    at async step (/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03.mjs:18:49)\n    at async file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03.mjs:55:1"
+    },
+    {
+      "id": "resident-signin-ledger-reentry",
+      "acs": [
+        "AC03-B04",
+        "AC03-B05",
+        "AC03-B07",
+        "AC03-B08"
+      ],
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n5 !== 7\n\n    at file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03.mjs:78:82\n    at async step (file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03.mjs:18:49)\n    at async file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03.mjs:73:1"
+    },
+    {
+      "id": "property-payment-ui-exact-example",
+      "acs": [
+        "AC03-B11",
+        "AC03-B15",
+        "AC03-B20"
+      ],
+      "status": "PASS",
+      "detail": {
+        "maximum": 1280,
+        "manualPoints": 101,
+        "discountCents": 101,
+        "cashCents": 9899,
+        "usedPoints": 1000,
+        "awarded": 90,
+        "available": 370,
+        "held": 0,
+        "used": 1000
+      }
+    },
+    {
+      "id": "unknown-query-and-cross-member-exclusion",
+      "acs": [
+        "AC03-B17",
+        "AC03-B18",
+        "AC03-B19",
+        "AC03-B21"
+      ],
+      "status": "PASS",
+      "detail": {
+        "race": [
+          {
+            "ok": true,
+            "id": "S1-PY-000008"
+          },
+          {
+            "ok": false,
+            "error": "原单已有付款处理中或已支付，请查询原记录"
+          }
+        ],
+        "recovered": {
+          "available": 370,
+          "held": 0
+        }
+      }
+    },
+    {
+      "id": "resident-earning-guidance-and-full-offset",
+      "acs": [
+        "AC03-B07",
+        "AC03-B14",
+        "AC03-B24"
+      ],
+      "status": "PASS",
+      "detail": {
+        "signAward": 5,
+        "offset": 5,
+        "added": 0,
+        "afterSigninDebt": 25,
+        "fullCashAward": 100,
+        "afterPaymentAvailable": 75
+      }
+    },
+    {
+      "id": "reconciliation-exception-and-recovery",
+      "acs": [
+        "AC03-B17",
+        "AC03-B18",
+        "AC03-B19"
+      ],
+      "status": "FAIL",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('实际获得 90 积分', { exact: true }) to be visible\u001b[22m\n\n    at /Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03.mjs:178:52\n    at async step (/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03.mjs:18:49)\n    at async file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03.mjs:161:1"
+    },
+    {
+      "id": "field-reachability-and-layout",
+      "acs": [
+        "AC03-C01",
+        "AC03-C02",
+        "AC03-C03"
+      ],
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: [{\"url\":\"http://127.0.0.1:19231/resident/?session=stage03-BROWSER-2026-11-30T09-04-14-741Z-guidance#/pages/stage03/points\",\"message\":\"Cannot read properties of undefined (reading '$page')\"}]\n\n1 !== 0\n\n    at file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03.mjs:187:9\n    at async step (file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03.mjs:18:49)\n    at async file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03.mjs:183:1"
+    }
+  ],
+  "errors": [
+    {
+      "url": "http://127.0.0.1:19231/resident/?session=stage03-BROWSER-2026-11-30T09-04-14-741Z-guidance#/pages/stage03/points",
+      "message": "Cannot read properties of undefined (reading '$page')"
+    }
+  ],
+  "external": [],
+  "screenshots": ".runtime/stage03/BROWSER-2026-11-30T09-04-14-741Z"
+}

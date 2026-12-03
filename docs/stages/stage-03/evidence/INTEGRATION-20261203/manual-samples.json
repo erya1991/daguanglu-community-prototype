@@ -1,0 +1,77 @@
+{
+  "base": "http://127.0.0.1:19232",
+  "sessions": {
+    "mall": "stage03-integration-mall",
+    "refund": "stage03-integration-refund",
+    "negative": "stage03-integration-negative",
+    "service": "stage03-integration-service"
+  },
+  "service": {
+    "id": "S02-ORDER-000101",
+    "progress": "待服务",
+    "hasCode": true,
+    "balance": 1280,
+    "awardCount": 0
+  },
+  "cases": {
+    "mall": {
+      "balance": 1440,
+      "rows": [
+        {
+          "business": "S03-MALL-1",
+          "type": "获取",
+          "quantity": 100
+        },
+        {
+          "business": "S03-MALL-1",
+          "refundId": "S03-MALL-RF1",
+          "type": "扣回",
+          "quantity": -40
+        }
+      ]
+    },
+    "refund": {
+      "balance": 1380,
+      "rows": [
+        {
+          "business": "S03-REFUND-AFTER",
+          "type": "获取",
+          "quantity": 100
+        },
+        {
+          "business": "S03-REFUND-AFTER",
+          "refundId": "S03-RF-A40",
+          "type": "扣回",
+          "quantity": -40
+        },
+        {
+          "business": "S03-REFUND-AFTER",
+          "refundId": "S03-RF-A20",
+          "type": "扣回",
+          "quantity": -20
+        },
+        {
+          "business": "S03-REFUND-BEFORE",
+          "type": "获取",
+          "quantity": 60
+        }
+      ]
+    },
+    "negative": {
+      "balance": -80,
+      "rows": [
+        {
+          "business": "S03-DEBT",
+          "type": "获取",
+          "quantity": 100
+        },
+        {
+          "business": "S03-DEBT",
+          "refundId": "S03-DEBT-RF1",
+          "type": "扣回",
+          "quantity": -100
+        }
+      ]
+    }
+  }
+}

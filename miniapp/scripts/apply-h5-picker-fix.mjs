@@ -15,4 +15,4 @@ if(!source.includes(replacement)){
   patched=source.replace(original,replacement);fs.writeFileSync(target,patched)
 }else if(sha(source.replace(replacement,original))!==originalHash)throw Error('uni-h5已补丁文件包含额外变化，请核验')
 const evidence=path.join(root,'../docs/stages/stage-00/evidence/r3-h5-picker-patch.json')
-fs.writeFileSync(evidence,JSON.stringify({package:packageInfo.name,version:packageInfo.version,license:packageInfo.license,sourceHash:originalHash,patchedHash:sha(patched),reason:'H5 picker close timer dereferences null refs after component unmount; guard only the already-unmounted cleanup. No dependencies upgraded.',target:'miniapp/node_modules/@dcloudio/uni-h5/dist/uni-h5.es.js'},null,2)+'\n')
+if(!fs.existsSync(evidence))fs.writeFileSync(evidence,JSON.stringify({package:packageInfo.name,version:packageInfo.version,license:packageInfo.license,sourceHash:originalHash,patchedHash:sha(patched),reason:'H5 picker close timer dereferences null refs after component unmount; guard only the already-unmounted cleanup. No dependencies upgraded.',target:'miniapp/node_modules/@dcloudio/uni-h5/dist/uni-h5.es.js'},null,2)+'\n')

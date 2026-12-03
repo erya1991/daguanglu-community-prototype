@@ -1,0 +1,70 @@
+{
+  "run": "ADMIN-POINTS-2026-12-02T02-07-37-593Z",
+  "base": "http://127.0.0.1:19231",
+  "session": "stage03-ADMIN-POINTS-2026-12-02T02-07-37-593Z",
+  "results": [
+    {
+      "id": "source-registration-name-and-resident-linkage",
+      "status": "PASS",
+      "detail": {
+        "registered": "SOURCE-113",
+        "connected": false,
+        "renamed": "SERVICE",
+        "residentReentry": true,
+        "refusal": "API接口地址未匹配本地查询能力，请更新配置"
+      }
+    },
+    {
+      "id": "source-first-rule-preview-award-and-history",
+      "status": "PASS",
+      "detail": {
+        "community": "C-B",
+        "preview": 7,
+        "actualAward": 7,
+        "historicalCap": 7,
+        "currentCap": 6
+      }
+    },
+    {
+      "id": "deduction-preview-readonly-and-parking-boundary",
+      "status": "PASS",
+      "detail": {
+        "maximum": 1000,
+        "discount": 1000,
+        "cash": 7000,
+        "rulesUnchanged": true,
+        "parkingConfigOnly": true
+      }
+    },
+    {
+      "id": "account-row-ledger-adjustment-and-refresh",
+      "status": "PASS",
+      "detail": {
+        "before": 1280,
+        "after": 1283,
+        "refreshLedger": "PL-114"
+      }
+    },
+    {
+      "id": "property-admin-menu-direct-route-and-command-denial",
+      "status": "PASS",
+      "detail": [
+        {
+          "name": "source.save",
+          "error": "仅平台管理员可维护积分规则或调整积分"
+        },
+        {
+          "name": "rule.toggle",
+          "error": "仅平台管理员可维护积分规则或调整积分"
+        },
+        {
+          "name": "adjust",
+          "error": "仅平台管理员可维护积分规则或调整积分"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": ".runtime/stage03/ADMIN-POINTS-2026-12-02T02-07-37-593Z"
+}

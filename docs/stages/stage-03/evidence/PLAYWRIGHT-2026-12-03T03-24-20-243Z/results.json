@@ -1,0 +1,30 @@
+{
+  "run": "PLAYWRIGHT-2026-12-03T03-24-20-243Z",
+  "preview": {
+    "root": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03",
+    "pid": 1725,
+    "stage": "stage03",
+    "artifacts": {
+      "web": "2026-12-03T03:22:20.360Z",
+      "resident": "2026-12-03T03:18:04.151Z",
+      "merchant": "2026-12-03T03:18:08.339Z",
+      "staff": "2026-12-03T03:18:12.803Z"
+    }
+  },
+  "results": [
+    {
+      "id": "checklist-isolated-save-download-and-viewport",
+      "scenarios": [],
+      "status": "PASS",
+      "detail": {
+        "rows": 5,
+        "saveReload": true,
+        "download": true,
+        "previousKeyUntouched": true
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": ".runtime/stage03/PLAYWRIGHT-2026-12-03T03-24-20-243Z"
+}

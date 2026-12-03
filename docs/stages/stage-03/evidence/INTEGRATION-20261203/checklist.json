@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "base": "http://127.0.0.1:19232",
+  "rows": 5,
+  "initialStatus": "NOT_RUN",
+  "savedAndDownloaded": true,
+  "legacyKeyPreserved": true,
+  "errors": []
+}

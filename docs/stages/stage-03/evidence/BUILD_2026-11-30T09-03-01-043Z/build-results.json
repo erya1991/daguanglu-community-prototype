@@ -1,0 +1,106 @@
+{
+  "run": "BUILD_2026-11-30T09-03-01-043Z",
+  "node": "v24.14.0",
+  "results": [
+    {
+      "id": "web",
+      "command": "/Users/chen/.local/share/fnm/node-versions/v24.14.0/installation/bin/node .runtime/stage00/tools/yarn/bin/yarn.js --cwd web/manager build",
+      "cwd": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03",
+      "start": "2026-11-30T09:03:01.139Z",
+      "end": "2026-11-30T09:03:06.705Z",
+      "exit": 0,
+      "status": "PASS",
+      "log": ".runtime/stage03/BUILD_2026-11-30T09-03-01-043Z/web.log"
+    },
+    {
+      "id": "resident-h5",
+      "command": "npm run build:h5 --workspace=@daguanglu/resident-miniapp",
+      "cwd": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/miniapp",
+      "start": "2026-11-30T09:03:06.707Z",
+      "end": "2026-11-30T09:03:12.011Z",
+      "exit": 0,
+      "status": "PASS",
+      "log": ".runtime/stage03/BUILD_2026-11-30T09-03-01-043Z/resident-h5.log"
+    },
+    {
+      "id": "resident-mp-weixin",
+      "command": "npm run build:mp-weixin --workspace=@daguanglu/resident-miniapp",
+      "cwd": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/miniapp",
+      "start": "2026-11-30T09:03:12.011Z",
+      "end": "2026-11-30T09:03:16.220Z",
+      "exit": 0,
+      "status": "PASS",
+      "log": ".runtime/stage03/BUILD_2026-11-30T09-03-01-043Z/resident-mp-weixin.log"
+    },
+    {
+      "id": "merchant-h5",
+      "command": "npm run build:h5 --workspace=@daguanglu/merchant-miniapp",
+      "cwd": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/miniapp",
+      "start": "2026-11-30T09:03:16.220Z",
+      "end": "2026-11-30T09:03:20.663Z",
+      "exit": 0,
+      "status": "PASS",
+      "log": ".runtime/stage03/BUILD_2026-11-30T09-03-01-043Z/merchant-h5.log"
+    },
+    {
+      "id": "merchant-mp-weixin",
+      "command": "npm run build:mp-weixin --workspace=@daguanglu/merchant-miniapp",
+      "cwd": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/miniapp",
+      "start": "2026-11-30T09:03:20.663Z",
+      "end": "2026-11-30T09:03:24.398Z",
+      "exit": 0,
+      "status": "PASS",
+      "log": ".runtime/stage03/BUILD_2026-11-30T09-03-01-043Z/merchant-mp-weixin.log"
+    },
+    {
+      "id": "staff-h5",
+      "command": "npm run build:h5 --workspace=@daguanglu/staff-miniapp",
+      "cwd": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/miniapp",
+      "start": "2026-11-30T09:03:24.398Z",
+      "end": "2026-11-30T09:03:29.014Z",
+      "exit": 0,
+      "status": "PASS",
+      "log": ".runtime/stage03/BUILD_2026-11-30T09-03-01-043Z/staff-h5.log"
+    },
+    {
+      "id": "staff-mp-weixin",
+      "command": "npm run build:mp-weixin --workspace=@daguanglu/staff-miniapp",
+      "cwd": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/miniapp",
+      "start": "2026-11-30T09:03:29.014Z",
+      "end": "2026-11-30T09:03:32.263Z",
+      "exit": 0,
+      "status": "PASS",
+      "log": ".runtime/stage03/BUILD_2026-11-30T09-03-01-043Z/staff-mp-weixin.log"
+    },
+    {
+      "id": "resident-types",
+      "command": "/Users/chen/.local/share/fnm/node-versions/v24.14.0/installation/bin/node miniapp/node_modules/vue-tsc/bin/vue-tsc.js --noEmit -p miniapp/apps/resident-miniapp/tsconfig.json",
+      "cwd": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03",
+      "start": "2026-11-30T09:03:32.263Z",
+      "end": "2026-11-30T09:03:34.736Z",
+      "exit": 0,
+      "status": "PASS",
+      "log": ".runtime/stage03/BUILD_2026-11-30T09-03-01-043Z/resident-types.log"
+    },
+    {
+      "id": "merchant-types",
+      "command": "/Users/chen/.local/share/fnm/node-versions/v24.14.0/installation/bin/node miniapp/node_modules/vue-tsc/bin/vue-tsc.js --noEmit -p miniapp/apps/merchant-miniapp/tsconfig.json",
+      "cwd": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03",
+      "start": "2026-11-30T09:03:34.736Z",
+      "end": "2026-11-30T09:03:36.958Z",
+      "exit": 0,
+      "status": "PASS",
+      "log": ".runtime/stage03/BUILD_2026-11-30T09-03-01-043Z/merchant-types.log"
+    },
+    {
+      "id": "staff-types",
+      "command": "/Users/chen/.local/share/fnm/node-versions/v24.14.0/installation/bin/node miniapp/node_modules/vue-tsc/bin/vue-tsc.js --noEmit -p miniapp/apps/staff-miniapp/tsconfig.json",
+      "cwd": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03",
+      "start": "2026-11-30T09:03:36.958Z",
+      "end": "2026-11-30T09:03:39.289Z",
+      "exit": 0,
+      "status": "PASS",
+      "log": ".runtime/stage03/BUILD_2026-11-30T09-03-01-043Z/staff-types.log"
+    }
+  ]
+}
