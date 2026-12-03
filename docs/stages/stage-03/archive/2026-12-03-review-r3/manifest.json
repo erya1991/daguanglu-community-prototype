@@ -1,0 +1,41 @@
+{
+  "archivedAt": "2026-12-03",
+  "files": [
+    {
+      "file": "Stage03-人工验收结果 (2).md",
+      "source": "/Users/chen/Downloads/Stage03-人工验收结果 (2).md",
+      "bytes": 18992,
+      "sha256": "84fc682da78e074a28c98ee9ce33a1a725ba3e0ffb476d48033ccf2b75db2694"
+    },
+    {
+      "file": "REQUIREMENTS.md",
+      "source": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/docs/stages/stage-03/REQUIREMENTS.md",
+      "bytes": 73404,
+      "sha256": "13e52070c2ab838a736eadde3605a5d2b1344b64a72731bd8d31362363d2a93b"
+    },
+    {
+      "file": "PLAN.md",
+      "source": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/docs/stages/stage-03/PLAN.md",
+      "bytes": 16217,
+      "sha256": "2b136bb9943fd401a06a5a25869df0a0304debd9293ec63619b72362bc8fd36d"
+    },
+    {
+      "file": "ACCEPTANCE.md",
+      "source": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/docs/stages/stage-03/ACCEPTANCE.md",
+      "bytes": 121886,
+      "sha256": "42693cde00277b0aa9fcd61b42841b53120c0c2f12fdeacfb57aab3d7eb89398"
+    },
+    {
+      "file": "RESULT.md",
+      "source": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/docs/stages/stage-03/RESULT.md",
+      "bytes": 26706,
+      "sha256": "0af1818419ec47e6074f46fe6f47c2a236fe4c112b655a6c3f1b32fc98885c21"
+    },
+    {
+      "file": "FIELD_COVERAGE.md",
+      "source": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/docs/stages/stage-03/FIELD_COVERAGE.md",
+      "bytes": 38201,
+      "sha256": "f25aff91aaad704dc9d3b57adef14fb5796c948e16b3bac723c5dce12a7a0ebf"
+    }
+  ]
+}

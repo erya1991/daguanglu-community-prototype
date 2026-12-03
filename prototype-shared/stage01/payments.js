@@ -1,3 +1,4 @@
+import { preparePayment, consumePayment, settlePayment } from "../stage03/points.js";
 import {
   domain,
   actor,
@@ -137,6 +138,7 @@ function reconcile(s, a, p, recovering = false) {
   p.PY18 = now();
   p.PY19 = makeId(s, "VOUCHER");
   p.PY16 = "缴费已确认";
+  settlePayment(s,p);
   history(
     s,
     a,
@@ -160,7 +162,13 @@ function result(s, a, p, outcome, recovering = false) {
     p.PY14 = p.PY14 || now();
     p.PY11 = "";
     p._localReceipt = p._localReceipt || makeId(s, "RECEIPT");
-    reconcile(s, a, p, recovering);
+    if (consumePayment(s,p)) reconcile(s, a, p, recovering);
+    else {
+      p.PY17='异常';p.PY16=s.stage03.deductions[p._id].exception;
+      const target=domain(s);
+      const bill=target[businessTable[p.PY02]].find(r=>r._id===p._business);if(bill)bill._pendingReconcile=true;
+      addCheck(s,a,p,'支付成功后积分核查',p.PY16);
+    }
   } else
     p.PY16 = {
       处理中: "正在确认付款结果",
@@ -168,6 +176,7 @@ function result(s, a, p, outcome, recovering = false) {
       失败: "本次付款未成功，可重新确认后再试",
       已关闭: "已确认未支付并关闭",
     }[outcome];
+  settlePayment(s,p);
   history(
     s,
     a,
@@ -264,6 +273,7 @@ export function paymentCommand(s, ctx, command, p) {
         PY22: "",
         history: [],
       };
+    if (s.stage03 && table === "bills") preparePayment(s,pay,p.points || 0,p.confirmedCash);
     d.payments.push(pay);
     if (table === "monthly") r.MO10 = "支付确认中";
     history(s, a, pay, "发起缴费", {}, { PY12: "处理中" }, "单笔缴费", true);

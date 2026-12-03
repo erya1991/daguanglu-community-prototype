@@ -1,5 +1,7 @@
 # 大光路物业运营平台需求与演示原型
 
+Stage03 原型冻结分支为 `codex/stage03-freeze-20261203`，基线 `4ae6aced`。lee 已确认 AC03-A03 活动排序通过。合并后的五项复验见 [Stage03 RESULT](docs/stages/stage-03/RESULT.md)。在当前工作区运行 `npm run preview -- --stage03`，默认端口 19231。Web 与住户 H5 可从同一浏览器的填写页进入，共用验收会话。[人工验收填写页](http://127.0.0.1:19231/web/stage03-acceptance/index.html) · [本地清单](docs/stages/stage-03/人工验收清单.md)
+
 > 历史记录（2026-11-11）：当时工作区已语义整合 demo/2026-11-10-mobile-integration 未提交的移动与 Stage02 内容及 Stage01 最新工单整改。本地局域网预览见 Stage01、Stage02 RESULT；这不是 Git 合并提交或人工验收通过。
 
 仓库名称：`daguanglu-community-prototype`。

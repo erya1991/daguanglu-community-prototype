@@ -13,6 +13,22 @@
       <TabPane name="evaluation" label="居民评价"><p v-if="!evaluation.VA01" class="s1-muted">暂无评价</p><Fields v-else :row="evaluation" :ids="present(evaluation, ['VA01','VA02','VA03','VA04'])" :table="table" :record-id="row._id"/></TabPane>
     </Tabs>
     <template v-else>
+      <section v-if="row.points" class="s1-detail-section s03-body">
+        <h3>缴费与积分</h3>
+        <div class="s03-counters">
+          <div class="s03-counter">{{ row.PY17==='成功'?'账单结清金额':'本次可结清金额' }}<b>{{ money(row.PY04) }}</b></div>
+          <div class="s03-counter">积分抵扣<b>{{ money(row.PY05) }}</b></div>
+          <div class="s03-counter">{{ row.PY12==='成功'?'微信实付':'微信应付' }}<b>{{ money(row.PY12==='成功'?row.PY07:row.PY06) }}</b></div>
+        </div>
+        <p>核销 {{ row.PY17 }} · 积分{{ row.points.state }}</p>
+        <template v-if="rewardSummary">
+          <p v-if="rewardSummary.state === 'awarded'">{{ row.points.state === '已返还' ? '撤销前已获得' : '已实际获得' }} {{ rewardSummary.awarded }} 积分。</p>
+          <p v-else-if="rewardSummary.state === 'expected' || rewardSummary.state === 'pending'"><template v-if="rewardSummary.expected !== null">预计获得 {{ rewardSummary.expected }} 积分。</template>待支付与账单核销成功后发放，当前尚未到账。</p>
+          <p v-else>本次未发放缴费奖励积分。</p>
+          <p v-if="row.points.state === '已返还'">本次已退回已用积分，原缴费奖励的扣回记录可查看关联流水。</p>
+        </template>
+        <details><summary>积分流水与规则依据</summary><PointFacts :row="row.points"/></details>
+      </section>
       <section v-for="(section, i) in groups" :key="section[0]" class="s1-detail-section"><h3>{{ section[0] }}</h3><Fields :row="row" :ids="section[1]" :table="table" :record-id="row._id"/><Fields v-if="i === 0 && row.relation" :row="row.relation" :ids="['PK03','PK05','PK06','PK13','PK14']"/></section>
       <section v-if="row.businessSummary" class="s1-detail-section"><h3>原单信息</h3><Fields :row="row.businessSummary" :ids="Object.keys(row.businessSummary).filter(id => fields[id])"/></section>
       <section v-if="(row.relatedPayments || row.payments || []).length" class="s1-detail-section"><h3>缴费记录</h3><p v-for="payment in row.relatedPayments || row.payments" :key="payment._id"><a @click="$emit('open',{table:'payments',id:payment._id})">{{ payment.PY01 }}</a> · {{ payment.PY12 }} · 核销／登记：{{ payment.PY17 }}</p></section>
@@ -22,13 +38,15 @@
 </template>
 <script>
 import Fields from './Fields.vue';
+import PointFacts from '../stage03/Facts.vue';
 import { detailSections, fieldById } from '../../../../../prototype-shared/stage01/ui.js';
 export default {
-  components: { Fields },
+  components: { Fields, PointFacts },
   props: { row: Object, table: String },
   data: () => ({ activeTab: 'basic', fields: fieldById }),
   watch: { 'row._id'() { this.activeTab = 'basic'; } },
   computed: {
+    rewardSummary() { return this.row.points?.rewardSummary || null; },
     isWorkorder() { return ['workorders', 'reports'].includes(this.table); },
     source() { return this.row.report || this.row; },
     sourceFields() { return this.present(this.source, ['RP02','RP03','RP05','RP14','RP17', ...(this.row.WO22 ? [] : ['RP15']), ...(this.row.WO23 ? [] : ['RP16'])]); },

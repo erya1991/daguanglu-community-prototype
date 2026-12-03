@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FileAttachmentRow from "../ui/components/FileAttachmentRow.vue";
 import { ref, watch, onUnmounted } from "vue";
 import { service, APP } from "@/services/foundation";
 const props = withDefaults(
@@ -243,19 +244,20 @@ function eventValue(event: any) { return event.detail.value }
         mode="aspectFill"
         @click="preview(f)"
       />
+      <FileAttachmentRow v-if="!image(f)" :file="f" :removable="editable" @remove="remove(f.id)" @failure="error=$event"/>
       <view class="evidence-copy svc-view"
-        ><text class="file-name svc-text">{{
+        ><text v-if="image(f)" class="file-name svc-text">{{
           f.name || f["文件名称"] || "附件"
         }}</text
         ><text v-if="f.error" class="error svc-text">{{ f.error }}</text
         ><view class="links svc-view"
-          ><text class="svc-text" v-if="f.url" @click="preview(f)"
+          ><text class="svc-text" v-if="image(f) && f.url" @click="preview(f)"
             >查看内容</text
           ><text
             class="svc-text"
             @click="expanded = expanded === f.id ? '' : f.id"
             >文件详情</text
-          ><text v-if="editable" class="danger svc-text" @click="remove(f.id)"
+          ><text v-if="editable && image(f)" class="danger svc-text" @click="remove(f.id)"
             >移除</text
           ></view
         ></view

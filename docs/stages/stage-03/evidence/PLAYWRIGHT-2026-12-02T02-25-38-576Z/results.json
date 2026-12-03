@@ -1,0 +1,90 @@
+{
+  "run": "PLAYWRIGHT-2026-12-02T02-25-38-576Z",
+  "preview": {
+    "root": "/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03",
+    "pid": 1725,
+    "stage": "stage03",
+    "artifacts": {
+      "web": "2026-12-02T02:06:19.578Z",
+      "resident": "2026-12-02T02:06:23.728Z",
+      "merchant": "2026-12-02T02:06:31.700Z",
+      "staff": "2026-12-02T02:06:39.927Z"
+    }
+  },
+  "results": [
+    {
+      "id": "service-rating-completes-order-and-credits",
+      "scenarios": [
+        "AC03-B10"
+      ],
+      "status": "PASS",
+      "detail": {
+        "order": "S02-ORDER-000101",
+        "before": 1280,
+        "after": 1339,
+        "award": 59,
+        "setup": "使用真实本地 Adapter 创建、付款、商户接单与提交结果；通过 H5 评价按钮完成订单"
+      }
+    },
+    {
+      "id": "mall-completion-and-refund-visible-in-ledger",
+      "scenarios": [
+        "AC03-B09",
+        "AC03-B12"
+      ],
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    [\n      'S03-MALL-1',\n      '扣回',\n      -40\n...\n    ],\n+   [\n+     'S03-MALL-PAID',\n+     '获取',\n+     100\n+   ]\n  ]\n\n    at file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:124:12\n    at async step (file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:60:59)\n    at async file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:118:3"
+    },
+    {
+      "id": "failed-payment-can-retry-and-disabled-rule-keeps-cash",
+      "scenarios": [
+        "AC03-B16",
+        "AC03-B17",
+        "AC03-B21"
+      ],
+      "status": "PASS",
+      "detail": {
+        "firstAccount": 1280,
+        "secondAccount": 380,
+        "negativeOrHeldLedgerEntries": 0,
+        "retryVisible": true,
+        "cash": 10000
+      }
+    },
+    {
+      "id": "paid-balance-conflict-requires-original-payment-review",
+      "scenarios": [
+        "AC03-B19"
+      ],
+      "status": "FAIL",
+      "error": "locator.waitFor: Timeout 9000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('实际获得 90 积分', { exact: true }) to be visible\u001b[22m\n\n    at /Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:181:57\n    at async step (/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:60:59)\n    at async file:///Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03/scripts/browser-stage03-acceptance.mjs:156:3"
+    },
+    {
+      "id": "legacy-browser-storage-migrates-once",
+      "scenarios": [
+        "AC03-C02"
+      ],
+      "status": "PASS",
+      "detail": {
+        "afterOpen": 1200,
+        "refundDebtDeductedOnce": 80,
+        "afterRecovery": 290,
+        "originalPayment": "S1-PY-000008"
+      }
+    },
+    {
+      "id": "checklist-isolated-save-download-and-viewport",
+      "scenarios": [],
+      "status": "PASS",
+      "detail": {
+        "rows": 41,
+        "saveReload": true,
+        "download": true,
+        "previousKeyUntouched": true
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": ".runtime/stage03/PLAYWRIGHT-2026-12-02T02-25-38-576Z"
+}

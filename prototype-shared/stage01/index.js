@@ -1,3 +1,4 @@
+import { paymentPoints } from '../stage03/points.js';
 import { actorFor, inScope, execute, sensitive } from "../core.js";
 import {
   actor,
@@ -120,6 +121,7 @@ function projection(s, a, table, row) {
     r._date = r.IM12;
   }
   if (table === "payments") {
+    r.points = paymentPoints(s,row);
     const source = row._snapshot || {},
       parking = row._parkingSnapshot || {};
     const keys =

@@ -4,6 +4,7 @@ import { computed, ref } from "vue";
 import { APP } from "@/services/foundation";
 import FormField from "../ui/components/FormField.vue";
 import Evidence from "./Evidence.vue";
+import PointsSummary from "../stage03/SourceSummary.vue";
 const props = defineProps<{ record: any; options: any }>();
 const tab = ref("info");
 const groups = computed(() => [
@@ -140,7 +141,7 @@ function amount(f: any) {
         {{ sale.申请类型 === "核实取消" ? "取消申请" : "售后申请" }} ·
         {{ sale.售后状态 }}　›
       </button></view
-    ></view
+    ><PointsSummary v-if="APP === 'resident'" :business="record._id" :revision="record._rev" /></view
   >
 </template>
 <style scoped lang="scss">

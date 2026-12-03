@@ -1,0 +1,10 @@
+{
+  "recordedAt": "2026-11-16T10:31:25.402Z",
+  "tool": "C:/Program Files (x86)/Tencent/微信web开发者工具/cli.bat",
+  "observation": "CLI auto reports IDE service port disabled; no setting changed",
+  "project": "miniapp/apps/resident-miniapp/dist/build/mp-weixin",
+  "appId": "touristappid",
+  "interaction": "NOT_RUN",
+  "realDevice": "NOT_RUN",
+  "scope": "Build results are separate; Web/H5 delivery remains available"
+}

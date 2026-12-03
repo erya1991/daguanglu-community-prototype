@@ -245,10 +245,9 @@
         :record="actionTarget || {}"
         :public-candidates="publicCandidates"
       />
-      <div class="s1-actions">
-        <Button type="primary" :loading="saving" @click="save"
-          >确认{{ actionNames[action] }}</Button
-        ><Button :disabled="saving" @click="cancel">取消</Button>
+      <div class="business-form-footer">
+        <Button :disabled="saving" @click="cancel">取消</Button>
+        <Button type="primary" :loading="saving" @click="save">确认{{ actionNames[action] }}</Button>
       </div>
     </Modal>
   </section>

@@ -1,3 +1,4 @@
+import * as stage03 from './stage03/index.js'
 import * as serviceDomain from './service/index.js'
 import * as stage01 from './stage01/index.js'
 import { cleanupStage01Attachments } from './stage01/upgrade.js'
@@ -91,6 +92,7 @@ export function createBrowserAdapter(app) {
           stage01.prepare(state, session)
           seedStage01(state)
           serviceDomain.prepare(state, session)
+          stage03.prepare(state, session)
           cleanupStage01Attachments(state, id => tx.objectStore('blobs').delete(session + ':' + id))
           value = fn(state, tx.objectStore('blobs'))
           store.put(state, session)
@@ -113,6 +115,7 @@ export function createBrowserAdapter(app) {
           stage01.prepare(state, session)
           seedStage01(state)
           serviceDomain.prepare(state, session)
+          stage03.prepare(state, session)
     return fn(state)
   }
   const api = {
@@ -257,6 +260,7 @@ export function createBrowserAdapter(app) {
       const descriptor = await read((s) => {
         const id = authorizeAttachment(s, context, params)
         if(s.attachments[id]?.stage02)serviceDomain.attachmentId(s,context,{attachmentId:id})
+        if(s.attachments[id]?.stage03)stage03.attachmentId(s,context,{attachmentId:id})
         return { id, meta: s.attachments[id] }
       })
       let blob
@@ -279,6 +283,7 @@ export function createBrowserAdapter(app) {
         const m = s.attachments[id]
         if (!m || m.owner !== context.account) throw new DomainError('无权读取此本地附件')
         if(m.stage02)serviceDomain.attachmentId(s,context,{attachmentId:id})
+        if(m.stage03)stage03.attachmentId(s,context,{attachmentId:id})
         return m
       })
       const database = await db(),
@@ -312,7 +317,7 @@ export function createBrowserAdapter(app) {
     record: (table, id) => read(s => serviceDomain.record(s, context, table, id)),
     options: () => read(s => serviceDomain.options(s, context)),
     overview: filters => read(s => serviceDomain.overview(s, context, filters)),
-    async command(name, p = {}) { const r = await transact(s => serviceDomain.command(s, context, name, p)); notify(); return r },
+    async command(name, p = {}) { const r = await transact(s => { const r=serviceDomain.command(s,context,name,p); stage03.bridgeService(s,context); return r }); notify(); return r },
     async auxiliary(name, p = {}) { const r = await transact(s => serviceDomain.auxiliary(s, context, name, p)); notify(); return r },
     async reset() { await transact((s, blobs) => serviceDomain.reset(s, context, id => blobs.delete(session + ':' + id))); notify() },
     async draft(key, data) { return api.draft('service:' + key, data) },
@@ -334,5 +339,24 @@ export function createBrowserAdapter(app) {
     },
     accounts: () => read(s => serviceDomain.accounts(s, context)),
   }
-  return api
+  api.stage03 = {
+ options: () => read(s=>stage03.options(s,context)), query: (t,f) => read(s=>stage03.query(s,context,t,f)),
+ record: (t,id) => read(s=>stage03.record(s,context,t,id)), quote: p => read(s=>stage03.propertyQuote(s,context,p)), preview: p => read(s=>stage03.preview(s,context,p)),
+ async command(n,p={}) {const r=await transact(s=>stage03.command(s,context,n,p));notify();return r},
+ async upload(file) {
+ const o=await api.stage03.options();if(!['platform','property'].includes(o.actor.role))throw new DomainError('无权上传活动图片')
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw new DomainError('请选择PNG、JPEG或WebP图片')
+ if(file.size>10*1024*1024)throw new DomainError('图片不可超过10MiB')
+ const r=await api.upload(file);await transact(s=>Object.assign(s.attachments[r.id],{stage03:true,status:'成功',uploadedAt:new Date().toISOString()}));return r
+ },
+ async attachment(p) {
+ const m=await read(s=>s.attachments[stage03.attachmentId(s,context,p)])
+ let blob
+ if(m.asset){const r=await fetch('/resident'+m.asset);if(!r.ok)throw new DomainError('图片读取失败');blob=await r.blob()}
+ else {const database=await db();blob=await req(database.transaction('blobs').objectStore('blobs').get(session+':'+p.attachmentId))}
+ if(!blob)throw new DomainError('图片已失效，请重新上传')
+ return {...m,blob}
+ }
+ }
+ return api
 }

@@ -164,9 +164,8 @@
             :aria-required="!result ? 'true' : undefined"
             data-field="IR08"
           /></label
-        ><Button v-if="!result" type="primary" @click="map"
-          >保存映射并重新校验</Button
-        >
+        ><div class="business-form-footer"><Button @click="row=null">{{ result?'关闭':'取消' }}</Button>
+          <Button v-if="!result" type="primary" @click="map">保存映射并重新校验</Button></div>
       </div></Modal
     >
   </section>

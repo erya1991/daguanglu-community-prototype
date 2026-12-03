@@ -82,15 +82,20 @@ const dictionaries: any = {
   公开展示状态: ["展示", "限制"],
   总体评分: [1, 2, 3, 4, 5],
 };
-const fields = computed(() =>
-  (fieldsFor as any)(...props.tables).filter(
+const fields = computed(() => {
+  const shown = (fieldsFor as any)(...props.tables).filter(
     (f: any) =>
       (!props.only.length || props.only.includes(f.name)) &&
       !props.exclude.includes(f.name) &&
       (!props.compact || props.editable || (!/历史|操作记录|变更记录|数据库|主键|外键|快照|版本$|^原始期望时间$|^当前安排$/.test(f.name) && props.value?.[f.name] !== undefined && props.value?.[f.name] !== '' && (!Array.isArray(props.value?.[f.name]) || props.value[f.name].length > 0))) &&
       visible(f),
-  ),
-);
+  );
+  if (props.recordTable === 'qualifications' && !props.editable) {
+    const scope = shown.find((f:any) => f.name === '获准服务类目') || shown.find((f:any) => f.name === '申请服务类目');
+    if (scope) return [scope, ...shown.filter((f:any) => f !== scope)];
+  }
+  return shown;
+});
 function set(name: string, value: any) {
   const next: any = { ...props.value, [name]: value };
   if (name === "上门覆盖社区")
@@ -364,7 +369,7 @@ async function openMaterial(f:any,index:number){try{const previous=await service
       v-for="f in fields"
       :key="f.id"
       class="field-wrap svc-view"
-      :class="{ 'field-wrap--error': errors[f.name] }"
+      :class="{ 'field-wrap--error': errors[f.name], 'scope-field': !edit(f) && /^(获准|申请)服务类目$/.test(f.name) }"
       :data-field="f.id"
       :data-field-name="f.name"
     >
@@ -490,7 +495,11 @@ async function openMaterial(f:any,index:number){try{const previous=await service
         :readonly="!edit(f)"
         :error="errors[f.name]"
       >
-        <view v-if="!edit(f)" class="readonly svc-view"
+        <view v-if="!edit(f) && /^(获准|申请)服务类目$/.test(f.name)" class="scope-tags">
+          <text v-for="v in list(f)" :key="v">{{ choices(f).find(option=>option.value===v)?.label || str(v) }}</text>
+          <text v-if="!list(f).length">未记录</text>
+        </view>
+        <view v-else-if="!edit(f)" class="readonly svc-view"
           ><template v-if="Array.isArray(val(f))"
             ><view
               v-for="(item, i) in val(f)"
@@ -716,4 +725,9 @@ async function openMaterial(f:any,index:number){try{const previous=await service
   font-size: 13px;
 }
 .material-heading{display:flex;align-items:center;justify-content:space-between}.material-heading button{margin:0;font-size:13px;line-height:36px;color:#1b4d53;background:#edf5f4}.material-card{display:flex;flex-direction:column;gap:8px;border:1px solid #e4ebeb;border-radius:10px;padding:12px;margin:12px 0}.material-card .text-button{align-self:flex-end}
+
+.scope-field { grid-column: 1 / -1; }
+.scope-field :deep(.form-field--readonly) { display: block; }
+.scope-tags { display: flex; flex-wrap: wrap; align-items: start; gap: 6px; padding-top: 6px; }
+.scope-tags text { max-width: 100%; padding: 3px 8px; border-radius: 6px; color: $color-primary; background: $color-primary-light; font-size: 13px; overflow-wrap: anywhere; }
 </style>

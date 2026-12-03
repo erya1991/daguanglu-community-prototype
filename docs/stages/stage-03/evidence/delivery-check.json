@@ -1,0 +1,27 @@
+{
+  "recordedAt": "2026-11-16T10:40:00.301Z",
+  "status": "PASS",
+  "head": "4ae6acedb871c6ada656ad9662d543f0a54d8592",
+  "branch": "stage/03-activity-points-prototype",
+  "stagedFiles": 0,
+  "otherStageDocsChanged": 0,
+  "originalWorktreeStatus": "?? docs/stages/stage-03/",
+  "diffCheck": "PASS",
+  "fieldTables": 11,
+  "acSummary": 30,
+  "acDetails": 30,
+  "ownerNotRun": 30,
+  "missingLinks": [],
+  "preview": {
+    "root": "D:\\git\\daguanglu-community-prototype-stage03",
+    "stage": "stage03",
+    "url": "http://127.0.0.1:19231",
+    "host": "127.0.0.1",
+    "port": 19231,
+    "pid": 20644,
+    "started": "2026-11-16T10:39:12.696Z",
+    "type": "static-only"
+  },
+  "build": "BUILD_2026-11-16T10-32-54-336Z",
+  "browser": "BROWSER-2026-11-16T10-36-54-981Z"
+}

@@ -11,11 +11,13 @@ import BaseCard from '../ui/components/BaseCard.vue'
 import AccountSwitch from '../foundation/AccountSwitch.vue'
 import ServicePage from '../service/ServicePage.vue'
 import Picture from '../service/Picture.vue'
+import ActivityPicture from '../stage03/Picture.vue'
 import ModuleGrid from './ModuleGrid.vue'
 import {moduleEntries,pickEntries} from './modules'
 import {openPage} from '../common/utils/navigation'
 const props=withDefaults(defineProps<{mode:string;initialStatus?:string}>(),{initialStatus:''})
 const info=ref<any>(null),error=ref(''),loading=ref(true),search=ref(''),services=ref<any[]>([]),orders=ref<any[]>([]),bills=ref<any[]>([]),tasks=ref<any[]>([]),reports=ref<any[]>([]),qualifications=ref<any[]>([]),options=ref<any>({}),profile=ref<any>({}),avatar=ref(''),communityName=ref('')
+const activities=ref<any[]>([])
 let ticket=0
 const api=()=> (service as any).service
 const entries=computed(()=>moduleEntries(APP,info.value?.actor))
@@ -57,6 +59,7 @@ async function load(){const current=++ticket;loading.value=true;error.value='';t
  const next=await service.start();if(current!==ticket)return;info.value=next
  const scopes=await service.scopes();if(current!==ticket)return;communityName.value=scopes.communities.map((c:any)=>c.label).join('、')
  if(APP==='resident'){
+ activities.value=await service.stage03.query('activities',{carousel:true})
  const [o,sv,od,bl,rp,me,relations]=await Promise.all([api().options(),api().query('services'),api().query('orders'),service.stage01.query('bills'),service.stage01.query('reports'),service.query('residents'),service.query('relations')]);if(current!==ticket)return
  options.value=o;services.value=sv;orders.value=od;bills.value=bl;reports.value=rp;profile.value=me[0]||{};releaseAvatar()
  const boundCommunities=new Set(relations.filter((r:any)=>r['关系状态']==='有效').map((r:any)=>r._community));communityName.value=(o.communities||[]).filter((c:any)=>boundCommunities.has(c.value)).map((c:any)=>c.label).join('、')
@@ -83,8 +86,9 @@ onUnmounted(()=>{ticket++;unsubscribe();releaseAvatar()})
   <view v-if="error" class="portal-error"><text>{{error}}</text><button @click="load">重新读取</button></view>
   <template v-if="APP==='resident'&&mode==='home'">
    <view class="location"><AppIcon name="location" :size="16"/><text>{{community}}</text></view>
-   <view class="community-hero"><image src="/static/images/home/hero-community-life.png" mode="aspectFill"/><view class="hero-shade"/><view class="hero-copy"><text class="hero-kicker">大光路 · 社区生活</text><text class="hero-title">邻里相伴，生活更安心</text><text class="hero-subtitle">家门口的服务，就在身边</text></view></view>
-   <BaseCard><ModuleGrid :items="pick(['fees','parking','repair','houses','vehicles','catalog','all'])"/></BaseCard>
+   <swiper v-if="activities.length" :autoplay="activities.length>1" circular indicator-dots indicator-color="rgba(255,255,255,.55)" indicator-active-color="#fff" class="activity-carousel"><swiper-item v-for="r in activities" :key="r.id"><view class="activity-slide" @click="openPage('/pages/stage03/activity?id='+r.id)"><ActivityPicture :value="r.cover" :activity="r.id" :alt="r.title" :previewable="false"/><text class="activity-caption">{{r.title}}</text></view></swiper-item></swiper>
+   <view v-else class="community-hero"><image src="/static/images/home/hero-community-life.png" mode="aspectFill"/><view class="hero-shade"/><view class="hero-copy"><text class="hero-kicker">大光路 · 社区生活</text><text class="hero-title">邻里相伴，生活更安心</text><text class="hero-subtitle">家门口的服务，就在身边</text></view></view>
+   <BaseCard><ModuleGrid :items="pick(['fees','parking','repair','activities','houses','vehicles','catalog','all'])"/></BaseCard>
    <view class="section-heading"><text>便民生活服务</text><button @click="openPage('/pages/service/catalog')">全部服务 <AppIcon name="chevron-right" :size="14"/></button></view>
    <scroll-view v-if="services.length" scroll-x class="service-strip"><view class="service-strip-inner"><view v-for="s in services.slice(0,6)" :key="s._id" class="featured-service" @click="serviceDetail(s)"><Picture :value="s['服务主图']" table="services" :record-id="s._id"/><view class="featured-copy"><text class="card-title">{{s['服务名称']}}</text><text class="meta">{{s['经营店铺名称']}}</text><text class="money">{{price(s)}}</text></view></view></view></scroll-view><BaseCard v-else><text class="meta">暂无可预约服务，稍后再来看看。</text></BaseCard>
    <template v-if="residentMetrics.some(m=>m.value)"><view class="section-heading"><text>与我有关</text></view><view class="metrics"><button v-for="m in residentMetrics" :key="m.title" @click="openPage(m.path)"><text class="metric-number">{{m.value}}</text><text>{{m.title}}</text></button></view></template>
@@ -97,7 +101,7 @@ onUnmounted(()=>{ticket++;unsubscribe();releaseAvatar()})
   <template v-else-if="mode==='mall'"><view class="unavailable"><view class="unavailable-icon"><AppIcon name="bag" :size="56"/></view><text class="page-title">社区商城</text><text class="meta">功能开发中，敬请期待</text><text class="meta">社区日常服务可前往服务页查看</text><button class="portal-primary" @click="openPage('/pages/service/index')">查看社区服务</button></view></template>
   <template v-else-if="mode==='profile'">
    <BaseCard class="identity-card"><view class="identity-main" @click="APP==='resident'&&openPage('/pages/profile/edit')"><view class="identity-avatar"><image v-if="avatar" :src="avatar" mode="aspectFill"/><AppIcon v-else name="user" :size="32"/></view><view class="identity-copy"><text class="identity-name">{{actorName}}</text><text class="meta">{{info?.actor.roleName}} · {{APP==='merchant'?shop:community}}</text><text v-if="profile['联系电话']" class="meta">{{profile['联系电话']}}</text></view><AppIcon v-if="APP==='resident'" name="chevron-right" :size="18"/></view><AccountSwitch v-if="info" :info="info" @changed="load"/></BaseCard>
-   <template v-if="APP==='resident'"><BaseCard><view class="section-heading"><text>我的服务订单</text><button @click="openPage('/pages/service/orders')">全部订单 ›</button></view><view class="order-summary"><text class="metric-number">{{pendingOrders.length}}</text><text class="meta">进行中的服务</text><button class="portal-primary" @click="openPage('/pages/service/orders')">预约与服务进度</button></view></BaseCard><BaseCard><view class="section-heading"><text>我的社区</text></view><ModuleGrid :items="pick(['houses','binding','vehicles','fees','parking','applications'])" compact/></BaseCard><BaseCard><view class="section-heading"><text>我的记录</text></view><ModuleGrid :items="pick(['repair','payments','records'])" compact/></BaseCard><BaseCard><view class="section-heading"><text>更多</text></view><ModuleGrid :items="pick(['profile-edit','addresses','missing','points','messages'])" compact/></BaseCard></template>
+   <template v-if="APP==='resident'"><BaseCard><view class="section-heading"><text>我的服务订单</text><button @click="openPage('/pages/service/orders')">全部订单 ›</button></view><view class="order-summary"><text class="metric-number">{{pendingOrders.length}}</text><text class="meta">进行中的服务</text><button class="portal-primary" @click="openPage('/pages/service/orders')">预约与服务进度</button></view></BaseCard><BaseCard><view class="section-heading"><text>我的社区</text></view><ModuleGrid :items="pick(['houses','binding','vehicles','fees','parking','applications','points'])" compact/></BaseCard><BaseCard><view class="section-heading"><text>我的记录</text></view><ModuleGrid :items="pick(['repair','payments','records'])" compact/></BaseCard><BaseCard><view class="section-heading"><text>更多</text></view><ModuleGrid :items="pick(['profile-edit','addresses','missing','messages'])" compact/></BaseCard></template>
    <template v-else-if="APP==='merchant'"><BaseCard><view class="section-heading"><text>商户资料与资金</text></view><ModuleGrid :items="pick(['qualification','funds','personnel','messages'])"/></BaseCard><BaseCard><view class="section-heading"><text>商城经营</text></view><ModuleGrid :items="pick(['goods-settings','goods'])"/></BaseCard></template>
    <template v-else><BaseCard><view class="section-heading"><text>工作记录</text></view><ModuleGrid :items="pick(['tasks','charges','messages'])"/></BaseCard><BaseCard><text class="card-title">所属组织</text><text class="meta">{{info?.actor.orgName}}</text><text class="meta">{{info?.actor.scopeLabel}}</text></BaseCard></template>
   </template>
@@ -120,4 +124,7 @@ onUnmounted(()=>{ticket++;unsubscribe();releaseAvatar()})
 </template>
 <style scoped lang="scss">
 @import './portal.scss';
+.activity-carousel { height: 180px; border-radius: 12px; overflow: hidden; }
+.activity-slide { position: relative; height: 100%; }
+.activity-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 22px; background: linear-gradient(transparent,rgba(0,0,0,.72)); color: white; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>

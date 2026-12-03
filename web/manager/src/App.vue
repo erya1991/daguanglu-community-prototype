@@ -17,6 +17,8 @@
           </Submenu>
         </Submenu>
         <Submenu v-for="g in serviceMenuGroups" :key="'service-'+g.title" :name="g.title"><template slot="title">{{g.title}}</template><MenuItem v-for="entry in g.entries" :key="entry.path" :name="entry.path">{{entry.title}}</MenuItem></Submenu>
+        <Submenu v-if="['platform','property'].includes(info.actor.role)" name="社区运营"><template slot="title">社区运营</template><MenuItem name="community/activities">活动管理</MenuItem></Submenu>
+        <Submenu v-if="['platform','property'].includes(info.actor.role)" name="积分运营"><template slot="title">积分运营</template><MenuItem v-if="info.actor.role==='platform'" name="points/sources">积分业务配置</MenuItem><MenuItem v-if="info.actor.role==='platform'" name="points/rules">积分规则</MenuItem><MenuItem name="points/accounts">积分账户</MenuItem></Submenu>
       </Menu>
     </aside>
     <header class="main-header-con">
@@ -105,15 +107,15 @@ export default {
       return this.groups.map(group => ({ ...group, items: group.items.filter(this.available) })).filter(group => group.items.length)
     },
     activeGroup() {
-      return this.$route.meta.service ? this.serviceMenuGroups.find(g=>g.entries.some(e=>e.path===this.table))?.title || '便民服务' : this.$route.meta.stage01 ? '物业服务' : this.groups.find(group => group.items.includes(this.table))?.title || '工作台'
+      return this.$route.meta.stage03 ? (this.$route.path.startsWith('/points')?'积分运营':'社区运营') : this.$route.meta.service ? this.serviceMenuGroups.find(g=>g.entries.some(e=>e.path===this.table))?.title || '便民服务' : this.$route.meta.stage01 ? '物业服务' : this.groups.find(group => group.items.includes(this.table))?.title || '工作台'
     },
     table() {
       if (this.$route.meta.service && ['/service/funds', '/service/exceptions'].includes(this.$route.path)) return 'service/orders'
-      if(this.$route.meta.stage01 || this.$route.meta.service)return this.$route.path.slice(1)
+      if(this.$route.meta.stage03 || this.$route.meta.stage01 || this.$route.meta.service)return this.$route.path.slice(1)
       return this.$route.name === 'spaces' ? 'spaces' : this.$route.params.table || 'dashboard'
     },
     pageTitle() {
-      if(this.$route.meta.stage01 || this.$route.meta.service)return this.$route.meta.title
+      if(this.$route.meta.stage03 || this.$route.meta.stage01 || this.$route.meta.service)return this.$route.meta.title
       return this.table === 'spaces' ? '社区房屋档案' : this.catalog[this.table]?.title || '物业工作台'
     },
     currentAccount() {
@@ -127,7 +129,7 @@ export default {
     },
   },
   async created() {
-    this.openGroups = ['property-management', ...this.groups.map(group => group.title), '物业服务','商户与合作管理','商品与服务运营','订单与履约管理','售后与评价','经营与资金']
+    this.openGroups = ['property-management', ...this.groups.map(group => group.title), '物业服务','商户与合作管理','商品与服务运营','订单与履约管理','售后与评价','经营与资金','社区运营','积分运营']
     this.unsubscribe = service.onChange(this.refresh)
     try {
       await service.start()

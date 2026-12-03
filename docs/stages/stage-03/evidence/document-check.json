@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-11-16T10:33:39.151Z",
+  "status": "PASS",
+  "fieldTables": 11,
+  "scenarioDetails": 30,
+  "scenarioSummary": 30,
+  "ownerNotRun": 30,
+  "selfPassed": 29,
+  "selfPartial": 1,
+  "tasks": 9,
+  "layoutColumns": 7,
+  "missingLinks": []
+}

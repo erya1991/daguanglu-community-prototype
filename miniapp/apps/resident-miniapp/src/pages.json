@@ -1,6 +1,11 @@
 {
   "pages": [
-    {"path":"pages/profile/addresses","style":{"navigationStyle":"custom"}},
+    {
+      "path": "pages/profile/addresses",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
     {
       "path": "pages/home/index",
       "style": {
@@ -374,6 +379,34 @@
       "path": "pages/mall/order-detail/index",
       "style": {
         "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/stage03/activities",
+      "style": {
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/stage03/activity",
+      "style": {
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/stage03/points",
+      "style": {
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/stage03/ledger",
+      "style": {
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true
       }
     }
   ],

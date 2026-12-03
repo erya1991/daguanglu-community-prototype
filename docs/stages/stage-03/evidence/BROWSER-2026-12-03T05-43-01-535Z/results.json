@@ -1,0 +1,37 @@
+{
+  "run": "BROWSER-2026-12-03T05-43-01-535Z",
+  "base": "http://127.0.0.1:19231",
+  "session": "stage03-BROWSER-2026-12-03T05-43-01-535Z",
+  "results": [
+    {
+      "id": "activity-create-publish-view-withdraw",
+      "acs": [
+        "AC03-A01",
+        "AC03-A02",
+        "AC03-A03",
+        "AC03-A04",
+        "AC03-A05"
+      ],
+      "status": "PASS",
+      "detail": {
+        "webFirst": "邻里花园交流",
+        "residentFirst": "邻里花园交流",
+        "carouselOrder": [
+          "秋日邻里读书会",
+          "社区健步同行",
+          "邻里花园交流"
+        ],
+        "carouselSorts": [
+          1,
+          2,
+          9
+        ],
+        "initialSort": 0,
+        "unconfiguredSort": "—"
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": ".runtime/stage03/BROWSER-2026-12-03T05-43-01-535Z"
+}

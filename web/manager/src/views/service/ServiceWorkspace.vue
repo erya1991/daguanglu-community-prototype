@@ -303,7 +303,7 @@
             :action="action.name"
             :excluded-fields="action.name === 'category.save' && action.categoryParent !== undefined ? ['上级类目'] : []"
           />
-          <div class="action-footer">
+          <div class="action-footer business-form-footer">
             <Button @click="closeAction">{{simpleAction ? "取消" : "返回"}}</Button
             ><Button
               type="primary"

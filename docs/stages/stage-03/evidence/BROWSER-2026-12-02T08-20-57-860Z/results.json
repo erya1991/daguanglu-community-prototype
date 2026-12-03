@@ -1,0 +1,22 @@
+{
+  "run": "BROWSER-2026-12-02T08-20-57-860Z",
+  "base": "http://127.0.0.1:19231",
+  "session": "stage03-BROWSER-2026-12-02T08-20-57-860Z",
+  "results": [
+    {
+      "id": "activity-create-publish-view-withdraw",
+      "acs": [
+        "AC03-A01",
+        "AC03-A02",
+        "AC03-A03",
+        "AC03-A04",
+        "AC03-A05"
+      ],
+      "status": "PASS",
+      "detail": "保存校验、缺项定位、完整保存为未发布、手动发布、下架旧链接失效、重新发布及删除；已结束退出轮播"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": ".runtime/stage03/BROWSER-2026-12-02T08-20-57-860Z"
+}

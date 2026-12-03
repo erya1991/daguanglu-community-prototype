@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-02T02:12:35.344209+00:00",
+  "status": "PASS",
+  "scope": "当前维护文档结构、映射与原始资料完整性；不是lee人工验收",
+  "checks": {
+    "topLevelHeadings": "9/8/8/8 matched current templates",
+    "fieldGroups": 12,
+    "currentFieldsMapped": 166,
+    "views": 15,
+    "manualRows": 41,
+    "businessRows": 32,
+    "styleRows": 9,
+    "feedbackRows": 23,
+    "originalStatuses": {
+      "通过": 18,
+      "未通过": 11,
+      "未执行": 12
+    },
+    "archiveFilesHashUnchanged": 8,
+    "tablesAndLocalLinks": "PASS"
+  },
+  "currentDocuments": [
+    {
+      "name": "REQUIREMENTS.md",
+      "sha256": "c5116f84c602f98f66089a17b3f5533a7b80883381a5ee458eb279789e6f7053"
+    },
+    {
+      "name": "PLAN.md",
+      "sha256": "9a3cfc3231d22cb77db1ccb40392ac6c2b807a7c7a4b052a343668118480fb1d"
+    },
+    {
+      "name": "ACCEPTANCE.md",
+      "sha256": "f6799a27e69b4729406f8a8a580f6aec48278b1eb2557df8fa6b16841f3e1011"
+    },
+    {
+      "name": "RESULT.md",
+      "sha256": "5230e78db23412865e947ae92a7eff6f5d023333e8ad0a9508e72b882ed2e003"
+    },
+    {
+      "name": "FIELD_COVERAGE.md",
+      "sha256": "dc1d91c7bb9c211e11cfb54ea04ba251f9d721d217d51e73cab43e2e4fd0fd09"
+    },
+    {
+      "name": "人工验收清单.md",
+      "sha256": "be75e4939e0f0e8b3d789eff1be3c326a2780ef4e13fe04c2bc83801dfa63073"
+    },
+    {
+      "name": "人工验证指南.md",
+      "sha256": "f1bc4a6f55ff29b440a3c445202f7042242162269f29c67934bc047254904cb5"
+    }
+  ]
+}

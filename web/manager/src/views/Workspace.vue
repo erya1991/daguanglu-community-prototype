@@ -136,9 +136,9 @@
           data-field="fileFeedback:操作原因"
           ><Input v-model="form['操作原因']" type="textarea" /></FormItem
       ></Form>
-      <div class="toolbar">
-        <Button type="primary" :loading="saving" @click="save">保存</Button
-        ><Button @click="editor = false">取消</Button>
+      <div class="business-form-footer">
+        <Button @click="editor = false">取消</Button>
+        <Button type="primary" :loading="saving" @click="save">保存</Button>
 
       </div></Modal
     >
@@ -203,9 +203,9 @@
         >
 </Form
       >
-      <div class="toolbar">
-        <Button type="primary" :loading="saving" @click="submitAction">确认</Button
-        ><Button @click="actionOpen = false">取消</Button>
+      <div class="business-form-footer">
+        <Button @click="actionOpen = false">取消</Button>
+        <Button type="primary" :loading="saving" @click="submitAction">确认</Button>
       </div></Modal
     >
   </section>

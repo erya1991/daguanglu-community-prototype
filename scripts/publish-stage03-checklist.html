@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage03 人工验收清单 V1.7 · 大光路智慧社区</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#202e39;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1272px;margin:24px auto;padding:28px 36px 48px;background:white;border:1px solid #dce3e7;border-radius:8px}
+h1,h2,h3{line-height:1.35;color:#193e45}h1{font-size:2rem;margin:0 0 .5rem}
+h2{font-size:1.35rem;margin:2.2rem 0 .75rem}h3{font-size:1.12rem;margin:1.5rem 0 .65rem}
+a{color:#145fa5;text-underline-offset:3px}button,select,textarea{font:inherit}
+button,select{background:#fff;border:1px solid #98abb5;border-radius:4px;padding:5px 10px;color:inherit}
+button{cursor:pointer}button:hover{background:#eff5f6}a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3b81b9;outline-offset:2px}
+.review-tools{padding:12px 16px;background:#eff5f5;border-left:3px solid #30676d}
+.review-tools p{margin:0 0 8px}.actions,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+nav{font-size:.9rem;margin:12px 0 0}#count{color:#35545b;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.91rem;line-height:1.55}
+th,td{padding:9px 10px;border:1px solid #d7dfe2;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+thead{background:#edf2f3;color:#24494e}tbody tr:nth-child(even){background:#f8fafb}
+.review{table-layout:fixed}.review th:nth-child(1){width:9%}.review th:nth-child(2){width:13%}.review th:nth-child(3){width:26%}.review th:nth-child(4){width:27%}.review th:nth-child(5){width:10%}.review th:nth-child(6){width:15%}
+.review select,.review textarea{display:block;width:100%;min-width:0}.review textarea{resize:vertical;padding:6px 8px;border:1px solid #98abb5;border-radius:4px}
+.print-value{display:none}code{overflow-wrap:anywhere}pre{max-width:100%;padding:12px 14px;background:#f1f4f5;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem}li{margin:.45rem 0}
+@media(max-width:800px){
+ main{margin:0;padding:20px 14px 36px;border:0;border-radius:0}h1{font-size:1.6rem}
+ .review,.review tbody,.review tr,.review td{display:block;width:100%}.review thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .review tr{margin:0 0 12px;border:1px solid #cbd6da;border-radius:5px}.review td{border:0;padding:5px 10px}
+ .review td::before{content:attr(data-label);display:block;font-size:.8rem;font-weight:600;color:#49626b}.review td:first-child{padding-top:10px;font-weight:700}.review td:last-child{padding-bottom:10px}
+ .review select,.review textarea{min-height:40px}ol,ul{padding-left:1.45rem}
+}
+@media print{
+ @page{size:A4 landscape;margin:11mm}body,main{background:white;color:black}main{max-width:none;margin:0;padding:0;border:0}
+ .review-tools,nav,.review select,.review textarea{display:none}.print-value{display:block;white-space:pre-wrap}
+ th,td{padding:4px 6px;font-size:9pt}h2,h3{break-after:avoid}tr{break-inside:avoid}a{color:inherit}thead{display:table-header-group}
+}
+</style>
+</head>
+<body><main>
+<article id="sheet"><!--CHECKLIST--></article>
+</main>
+<template id="controls">
+<section class="review-tools" aria-label="验收结果">
+<p>V1.7 复验结果保存在当前浏览器，V1.6 结果仍存于原保存键。下载已填清单，即可把结果和修改建议一起交回。</p>
+<div class="actions"><button type="button" id="download">下载已填清单</button><button type="button" id="print">打印</button><a href="source.md" download="Stage03-空白验收清单.md">下载空白清单</a><span id="count" aria-live="polite"></span></div>
+<nav aria-label="验收章节"></nav>
+</section>
+</template>
+<script id="md" type="application/json"><!--MARKDOWN-SOURCE--></script>
+<script>
+'use strict';
+const sheet = document.getElementById('sheet');
+sheet.querySelector('h2').before(document.getElementById('controls').content.cloneNode(true));
+const nav = document.querySelector('nav');
+for (const [index, heading] of [...sheet.querySelectorAll('h2')].entries()) {
+  heading.id = 'section-' + (index + 1);
+  const link = document.createElement('a');
+  link.href = '#' + heading.id;
+  link.textContent = heading.textContent;
+  nav.append(link);
+}
+for (const link of sheet.querySelectorAll('a[href^="http://127.0.0.1:"]')) {
+  link.href = link.href.replace(/^http:\/\/127\.0\.0\.1:\d+/, window.location.origin);
+  link.target = '_blank';
+  link.rel = 'noopener';
+}
+const key = 'stage03-acceptance-v1.7-20261203';
+const options = ['未执行', '通过', '未通过', '受阻'];
+let records = {};
+let storageAvailable = true;
+try { records = JSON.parse(localStorage.getItem(key) || '{}') || {}; }
+catch { storageAvailable = false; }
+const entries = new Map();
+const counter = document.getElementById('count');
+function updateCount() {
+  const count = [...entries.values()].filter(entry => entry.select.value !== options[0]).length;
+  counter.textContent = '已填写结果 ' + count + ' / ' + entries.size +
+    (storageAvailable ? '' : ' · 当前浏览器无法保存，请下载已填清单');
+}
+for (const table of sheet.querySelectorAll('table')) {
+  const labels = [...table.tHead.rows[0].cells].map(cell => cell.textContent.trim());
+  if (labels[4] !== '是否通过') continue;
+  table.classList.add('review');
+  for (const row of table.tBodies[0].rows) {
+    const id = row.cells[0].textContent.trim();
+    [...row.cells].forEach((cell, i) => { cell.dataset.label = labels[i]; });
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', id + ' 是否通过');
+    options.forEach(value => select.add(new Option(value, value)));
+    const note = document.createElement('textarea');
+    note.rows = 2;
+    note.setAttribute('aria-label', id + ' 修改建议');
+    const saved = records[id] || {};
+    const recordedStatus = row.cells[4].textContent.trim();
+    select.value = options.includes(saved.status) ? saved.status
+      : options.includes(recordedStatus) ? recordedStatus : options[0];
+    note.value = saved.note ?? row.cells[5].textContent.trim();
+    const printedStatus = document.createElement('span');
+    const printedNote = document.createElement('span');
+    printedStatus.className = printedNote.className = 'print-value';
+    row.cells[4].replaceChildren(select, printedStatus);
+    row.cells[5].replaceChildren(note, printedNote);
+    function updatePrint() {
+      printedStatus.textContent = select.value;
+      printedNote.textContent = note.value;
+    }
+    function save() {
+      records[id] = {status: select.value, note: note.value};
+      updatePrint();
+      try { localStorage.setItem(key, JSON.stringify(records)); storageAvailable = true; }
+      catch { storageAvailable = false; }
+      updateCount();
+    }
+    entries.set(id, {select, note});
+    updatePrint();
+    select.addEventListener('change', save);
+    note.addEventListener('input', save);
+  }
+}
+updateCount();
+document.getElementById('print').onclick = () => window.print();
+document.getElementById('download').onclick = () => {
+  const original = JSON.parse(document.getElementById('md').textContent);
+  const filled = original.split(/\r?\n/).map(line => {
+    const id = /^\| ([^|]+) \|/.exec(line);
+    const entry = id && entries.get(id[1]);
+    if (!entry) return line;
+    const note = entry.note.value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>');
+    return line.replace(/\|[^|]*\|[^|]*\|\s*$/, () => '| ' + entry.select.value + ' | ' + note + ' |');
+  }).join('\n');
+  const href = URL.createObjectURL(new Blob([filled], {type:'text/markdown;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = 'Stage03-人工验收结果.md';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(href), 2000);
+};
+</script></body></html>

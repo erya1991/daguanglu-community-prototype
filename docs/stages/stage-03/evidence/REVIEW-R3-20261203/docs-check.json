@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-03",
+  "status": "PASS",
+  "archiveFiles": 6,
+  "originalReportSHA256": "84fc682da78e074a28c98ee9ce33a1a725ba3e0ffb476d48033ccf2b75db2694",
+  "originalReportByteMatch": true,
+  "sourceRows": 41,
+  "sourceCounts": {
+    "通过": 25,
+    "未通过": 5,
+    "未执行": 11
+  },
+  "currentManualActive": [
+    "AC03-A03",
+    "AC03-B01",
+    "AC03-B04",
+    "AC03-B06",
+    "AC03-B23"
+  ],
+  "deferredUntilMainMerge": [
+    "AC03-B09",
+    "AC03-B10",
+    "AC03-B12",
+    "AC03-B13",
+    "AC03-B14"
+  ],
+  "removedFromPrototypeManual": [
+    "AC03-B17",
+    "AC03-B18",
+    "AC03-B19",
+    "AC03-C01",
+    "AC03-C02",
+    "AC03-C03"
+  ],
+  "priorPassReferenced": 25,
+  "sourceFeedbackRowsPreserved": 16,
+  "fieldGroups": 12,
+  "fields": 170,
+  "coverageRows": 170,
+  "topLevelChapterCounts": {
+    "REQUIREMENTS.md": 9,
+    "PLAN.md": 8,
+    "ACCEPTANCE.md": 8,
+    "RESULT.md": 8,
+    "FIELD_COVERAGE.md": 0
+  },
+  "checkedLocalLinks": 196,
+  "errors": []
+}
