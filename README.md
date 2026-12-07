@@ -1,6 +1,6 @@
 # 大光路物业运营平台需求与演示原型
 
-当前工作区为 Stage03 集成候选，合入 main `89c9516` 与冻结 Stage03 `352d394`，保留 main 的 Stage00～02 成果和 Stage03 活动、积分能力。A03人工通过保持，B09／B10／B12～14按[集成五项清单](docs/stages/stage-03/集成人工验收清单.md)复验。[集成填写页](http://127.0.0.1:19232/web/stage03-integration-acceptance/index.html) · [原V1.7填写页](http://127.0.0.1:19232/web/stage03-acceptance/index.html) · [项目上下文](PROJECT_CONTEXT.md)
+当前交付覆盖 **Stage00～03**。研发从[统一开发交接文档](docs/handoff/大光路社区_开发交接文档.md)查菜单、接口和状态规则。Stage03 产品负责人于 2026-12-07 确认五项集成复验和两项物业缴费抽查全部通过。已验收应用代码固定为 `89ff0a824adf3f42eb85916f8047aed5bbface80`。[验收结论](docs/stages/stage-03/ACCEPTANCE.md) · [项目上下文](PROJECT_CONTEXT.md)
 
 > 历史记录（2026-11-11）：当时工作区已语义整合 demo/2026-11-10-mobile-integration 未提交的移动与 Stage02 内容及 Stage01 最新工单整改。本地局域网预览见 Stage01、Stage02 RESULT；这不是 Git 合并提交或人工验收通过。
 
@@ -10,11 +10,13 @@
 
 ## 当前统一交付
 
-当前集成工作区为 `/Users/chen/Workspace/Projects/Git/daguanglu-community-prototype-stage03-integration`，分支 `codex/integration-stage03-20261203`。Stage02 V1.2 R4及Stage03冻结历史分别保留；现有候选树核对已完成，实际集成测试、提交和人工状态见[Stage03 RESULT集成记录](docs/stages/stage-03/RESULT.md#stage03-main-integration)。冻结工作区和商城源仓不修改。
+Stage02 V1.2 R4、Stage03 冻结与历轮验收证据分别留存。Stage03 当前交付应用与统一研发文档版本的关系及本地验证证据见 [Stage03 RESULT](docs/stages/stage-03/RESULT.md#stage03-main-integration)。研发正式接收、生产实现、真实支付与联调另行记录。
 
 | 使用目的 | 当前入口 |
 | --- | --- |
 | 开发共同规范 | [AGENTS第6.6节](AGENTS.md#66-前端交互与样式执行规范所有stage通用)、[WORKFLOW](docs/WORKFLOW.md) |
+| Stage00～03统一研发 | [统一开发交接](docs/handoff/大光路社区_开发交接文档.md) · [WorkBuddy发布说明](docs/handoff/WorkBuddy_公网原型发布Prompt.md) |
+| Stage03验收 | [集成人工验收记录](docs/stages/stage-03/集成人工验收清单.md)，B09、B10、B12～B14及H01、H02已通过 |
 | Stage02业务与实施 | [REQUIREMENTS](docs/stages/stage-02/REQUIREMENTS.md)、[PLAN](docs/stages/stage-02/PLAN.md)；当前规则以需求第5.8～5.13节的最新确认项为准，旧节点仅供历史订单兼容 |
 | Stage02人工验收 | [最终人工验收记录](docs/stages/stage-02/人工验收清单.md)，含清单（4）的五项通过和最后两项修正 |
 | 验证、版本与运行 | [RESULT 冻结记录](docs/stages/stage-02/RESULT.md#stage02-freeze-r4)、[本地验证证据](docs/stages/stage-02/evidence/freeze-20261119-list4/verification.json) |
@@ -33,7 +35,7 @@ Stage02历史冻结入口：已有依赖及产物时，在仓库根目录执行 
 | 发布两份填写页 | `node scripts/publish-stage03-checklist.mjs --all`；构建后恢复旧V1.7和集成页 |
 | 仅发布集成页 | `node scripts/publish-stage03-checklist.mjs --integration` |
 | 打开已预置人工样例 | `node scripts/prepare-stage03-integration-review.mjs --open`；在其专用Chrome窗口完成五项，沿用独立配置中的既有记录 |
-| 预览 | 使用本轮实际服务19232，启动参数与环境记录见RESULT；不覆盖冻结版19231 |
+| 预览 | macOS／Linux 用 `STAGE00_PORT=19232 npm run preview -- --stage03`。Windows PowerShell 先设 `$env:STAGE00_PORT = "19232"`，再运行 `npm.cmd run preview -- --stage03` |
 | 实际验证结果 | Node321项：317通过、4既有跳过、0失败；四端构建／三端类型通过；浏览器35组＋公共按钮10组合通过。[证据与人工边界](docs/stages/stage-03/RESULT.md#stage03-main-integration) |
 
 旧`npm run preview -- --stage02`和19221用于Stage02历史冻结说明，不是本次集成入口。生产后端、真实支付、微信真机、公网部署和实际研发接收尚未纳入本轮交付。
